@@ -1,0 +1,507 @@
+{
+  "booking_agent_tools": [
+    {
+      "name": "get_date_time",
+      "description": "Get today's date, weekday and current time in Hyderabad. Use when the caller says a relative day and you are unsure of the date.",
+      "type": "webhook",
+      "method": "POST",
+      "url": "https://YOUR-PROJECT-REF.supabase.co/functions/v1/agent-tools/get_date_time",
+      "headers": {
+        "Content-Type": "application/json",
+        "x-kifi-key": "<AGENT_TOOL_SECRET>"
+      },
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "list_departments",
+      "description": "List hospital departments with their codes and what each treats.",
+      "type": "webhook",
+      "method": "POST",
+      "url": "https://YOUR-PROJECT-REF.supabase.co/functions/v1/agent-tools/list_departments",
+      "headers": {
+        "Content-Type": "application/json",
+        "x-kifi-key": "<AGENT_TOOL_SECRET>"
+      },
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "find_doctors",
+      "description": "Find doctors by department, name or gender. Returns doctor_code, fee, languages, special interest and leave. Use when the caller names a doctor or wants a male/female doctor.",
+      "type": "webhook",
+      "method": "POST",
+      "url": "https://YOUR-PROJECT-REF.supabase.co/functions/v1/agent-tools/find_doctors",
+      "headers": {
+        "Content-Type": "application/json",
+        "x-kifi-key": "<AGENT_TOOL_SECRET>"
+      },
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "department_code": {
+            "type": "string",
+            "enum": [
+              "GEN",
+              "CAR",
+              "ORT",
+              "NEU",
+              "GAS",
+              "PUL",
+              "NEP",
+              "URO",
+              "ENT",
+              "OPH",
+              "DEN",
+              "DER",
+              "PED",
+              "OBG",
+              "END",
+              "PSY",
+              "GSU",
+              "ONC",
+              "PHY",
+              "RHE"
+            ],
+            "description": "Department code"
+          },
+          "doctor_name": {
+            "type": "string",
+            "description": "Part of the doctor's name, e.g. Padmaja"
+          },
+          "doctor_gender": {
+            "type": "string",
+            "enum": [
+              "male",
+              "female"
+            ]
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "check_availability",
+      "description": "Get up to 3 free appointment slots. Give department_code OR doctor_code. Offer only what this returns.",
+      "type": "webhook",
+      "method": "POST",
+      "url": "https://YOUR-PROJECT-REF.supabase.co/functions/v1/agent-tools/check_availability",
+      "headers": {
+        "Content-Type": "application/json",
+        "x-kifi-key": "<AGENT_TOOL_SECRET>"
+      },
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "department_code": {
+            "type": "string",
+            "enum": [
+              "GEN",
+              "CAR",
+              "ORT",
+              "NEU",
+              "GAS",
+              "PUL",
+              "NEP",
+              "URO",
+              "ENT",
+              "OPH",
+              "DEN",
+              "DER",
+              "PED",
+              "OBG",
+              "END",
+              "PSY",
+              "GSU",
+              "ONC",
+              "PHY",
+              "RHE"
+            ],
+            "description": "Department code, e.g. ORT for Orthopaedics"
+          },
+          "doctor_code": {
+            "type": "string",
+            "description": "Doctor code from find_doctors, e.g. DOC029"
+          },
+          "date": {
+            "type": "string",
+            "description": "today, tomorrow, day_after_tomorrow, a weekday name (monday), next monday, YYYY-MM-DD, or earliest"
+          },
+          "time_preference": {
+            "type": "string",
+            "enum": [
+              "morning",
+              "afternoon",
+              "evening",
+              "any"
+            ]
+          },
+          "doctor_gender": {
+            "type": "string",
+            "enum": [
+              "male",
+              "female"
+            ]
+          },
+          "max_options": {
+            "type": "integer",
+            "description": "1 to 6, default 3"
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "book_appointment",
+      "description": "Book the slot the caller chose, after confirming all details with them once.",
+      "type": "webhook",
+      "method": "POST",
+      "url": "https://YOUR-PROJECT-REF.supabase.co/functions/v1/agent-tools/book_appointment",
+      "headers": {
+        "Content-Type": "application/json",
+        "x-kifi-key": "<AGENT_TOOL_SECRET>"
+      },
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "slot_ref": {
+            "type": "string",
+            "description": "slot_ref exactly as returned by check_availability, e.g. DOC029-20261116-0900"
+          },
+          "phone": {
+            "type": "string",
+            "description": "Patient's 10-digit Indian mobile number, digits only, e.g. 9876543210"
+          },
+          "patient_name": {
+            "type": "string",
+            "description": "Full name of the patient being seen"
+          },
+          "patient_age": {
+            "type": "integer",
+            "description": "Patient age in years"
+          },
+          "patient_gender": {
+            "type": "string",
+            "enum": [
+              "male",
+              "female",
+              "other"
+            ]
+          },
+          "relation": {
+            "type": "string",
+            "enum": [
+              "self",
+              "child",
+              "parent",
+              "spouse",
+              "other"
+            ],
+            "description": "Patient's relation to the caller"
+          },
+          "visit_type": {
+            "type": "string",
+            "enum": [
+              "new",
+              "follow_up"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "description": "Main problem in a few words, in the caller's words"
+          },
+          "email": {
+            "type": "string",
+            "description": "Only if the caller asked for an email confirmation"
+          },
+          "call_id": {
+            "type": "string",
+            "description": "The current call id, if available"
+          }
+        },
+        "required": [
+          "slot_ref",
+          "phone",
+          "patient_name"
+        ]
+      }
+    },
+    {
+      "name": "find_appointments",
+      "description": "List upcoming appointments for a mobile number. Use when the caller doesn't have the booking code.",
+      "type": "webhook",
+      "method": "POST",
+      "url": "https://YOUR-PROJECT-REF.supabase.co/functions/v1/agent-tools/find_appointments",
+      "headers": {
+        "Content-Type": "application/json",
+        "x-kifi-key": "<AGENT_TOOL_SECRET>"
+      },
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "phone": {
+            "type": "string",
+            "description": "Patient's 10-digit Indian mobile number, digits only, e.g. 9876543210"
+          }
+        },
+        "required": [
+          "phone"
+        ]
+      }
+    },
+    {
+      "name": "reschedule_appointment",
+      "description": "Move an existing appointment to a new slot. Gives a NEW booking code.",
+      "type": "webhook",
+      "method": "POST",
+      "url": "https://YOUR-PROJECT-REF.supabase.co/functions/v1/agent-tools/reschedule_appointment",
+      "headers": {
+        "Content-Type": "application/json",
+        "x-kifi-key": "<AGENT_TOOL_SECRET>"
+      },
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "booking_code": {
+            "type": "string",
+            "description": "Booking code such as KF48213 (letters and digits only)"
+          },
+          "phone": {
+            "type": "string",
+            "description": "Patient's 10-digit Indian mobile number, digits only, e.g. 9876543210"
+          },
+          "new_slot_ref": {
+            "type": "string",
+            "description": "slot_ref of the new slot from check_availability"
+          },
+          "call_id": {
+            "type": "string",
+            "description": "The current call id, if available"
+          }
+        },
+        "required": [
+          "booking_code",
+          "phone",
+          "new_slot_ref"
+        ]
+      }
+    },
+    {
+      "name": "cancel_appointment",
+      "description": "Cancel an appointment after the caller confirms.",
+      "type": "webhook",
+      "method": "POST",
+      "url": "https://YOUR-PROJECT-REF.supabase.co/functions/v1/agent-tools/cancel_appointment",
+      "headers": {
+        "Content-Type": "application/json",
+        "x-kifi-key": "<AGENT_TOOL_SECRET>"
+      },
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "booking_code": {
+            "type": "string",
+            "description": "Booking code such as KF48213 (letters and digits only)"
+          },
+          "phone": {
+            "type": "string",
+            "description": "Patient's 10-digit Indian mobile number, digits only, e.g. 9876543210"
+          },
+          "reason": {
+            "type": "string",
+            "description": "Short reason, optional"
+          }
+        },
+        "required": [
+          "booking_code",
+          "phone"
+        ]
+      }
+    }
+  ],
+  "reminder_agent_tools": [
+    {
+      "name": "check_availability",
+      "description": "Get up to 3 free appointment slots. Give department_code OR doctor_code. Offer only what this returns.",
+      "type": "webhook",
+      "method": "POST",
+      "url": "https://YOUR-PROJECT-REF.supabase.co/functions/v1/agent-tools/check_availability",
+      "headers": {
+        "Content-Type": "application/json",
+        "x-kifi-key": "<AGENT_TOOL_SECRET>"
+      },
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "department_code": {
+            "type": "string",
+            "enum": [
+              "GEN",
+              "CAR",
+              "ORT",
+              "NEU",
+              "GAS",
+              "PUL",
+              "NEP",
+              "URO",
+              "ENT",
+              "OPH",
+              "DEN",
+              "DER",
+              "PED",
+              "OBG",
+              "END",
+              "PSY",
+              "GSU",
+              "ONC",
+              "PHY",
+              "RHE"
+            ],
+            "description": "Department code, e.g. ORT for Orthopaedics"
+          },
+          "doctor_code": {
+            "type": "string",
+            "description": "Doctor code from find_doctors, e.g. DOC029"
+          },
+          "date": {
+            "type": "string",
+            "description": "today, tomorrow, day_after_tomorrow, a weekday name (monday), next monday, YYYY-MM-DD, or earliest"
+          },
+          "time_preference": {
+            "type": "string",
+            "enum": [
+              "morning",
+              "afternoon",
+              "evening",
+              "any"
+            ]
+          },
+          "doctor_gender": {
+            "type": "string",
+            "enum": [
+              "male",
+              "female"
+            ]
+          },
+          "max_options": {
+            "type": "integer",
+            "description": "1 to 6, default 3"
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "reschedule_appointment",
+      "description": "Move an existing appointment to a new slot. Gives a NEW booking code.",
+      "type": "webhook",
+      "method": "POST",
+      "url": "https://YOUR-PROJECT-REF.supabase.co/functions/v1/agent-tools/reschedule_appointment",
+      "headers": {
+        "Content-Type": "application/json",
+        "x-kifi-key": "<AGENT_TOOL_SECRET>"
+      },
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "booking_code": {
+            "type": "string",
+            "description": "Booking code such as KF48213 (letters and digits only)"
+          },
+          "phone": {
+            "type": "string",
+            "description": "Patient's 10-digit Indian mobile number, digits only, e.g. 9876543210"
+          },
+          "new_slot_ref": {
+            "type": "string",
+            "description": "slot_ref of the new slot from check_availability"
+          },
+          "call_id": {
+            "type": "string",
+            "description": "The current call id, if available"
+          }
+        },
+        "required": [
+          "booking_code",
+          "phone",
+          "new_slot_ref"
+        ]
+      }
+    },
+    {
+      "name": "cancel_appointment",
+      "description": "Cancel an appointment after the caller confirms.",
+      "type": "webhook",
+      "method": "POST",
+      "url": "https://YOUR-PROJECT-REF.supabase.co/functions/v1/agent-tools/cancel_appointment",
+      "headers": {
+        "Content-Type": "application/json",
+        "x-kifi-key": "<AGENT_TOOL_SECRET>"
+      },
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "booking_code": {
+            "type": "string",
+            "description": "Booking code such as KF48213 (letters and digits only)"
+          },
+          "phone": {
+            "type": "string",
+            "description": "Patient's 10-digit Indian mobile number, digits only, e.g. 9876543210"
+          },
+          "reason": {
+            "type": "string",
+            "description": "Short reason, optional"
+          }
+        },
+        "required": [
+          "booking_code",
+          "phone"
+        ]
+      }
+    },
+    {
+      "name": "record_reminder_response",
+      "description": "REMINDER AGENT ONLY. Save whether the patient will come.",
+      "type": "webhook",
+      "method": "POST",
+      "url": "https://YOUR-PROJECT-REF.supabase.co/functions/v1/agent-tools/record_reminder_response",
+      "headers": {
+        "Content-Type": "application/json",
+        "x-kifi-key": "<AGENT_TOOL_SECRET>"
+      },
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "booking_code": {
+            "type": "string",
+            "description": "Booking code such as KF48213 (letters and digits only)"
+          },
+          "phone": {
+            "type": "string",
+            "description": "Patient's 10-digit Indian mobile number, digits only, e.g. 9876543210"
+          },
+          "response": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "declined",
+              "no_answer"
+            ]
+          }
+        },
+        "required": [
+          "booking_code",
+          "phone",
+          "response"
+        ]
+      }
+    }
+  ]
+}

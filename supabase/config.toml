@@ -1,0 +1,8 @@
+# Only the parts this project needs. If you ran `supabase init`, merge these lines into the generated config.toml.
+# Rasen cannot send a Supabase login token, so these two functions use their own secret instead of Supabase JWT checks.
+
+[functions.agent-tools]
+verify_jwt = false
+
+[functions.rasen-webhook]
+verify_jwt = false

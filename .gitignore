@@ -1,0 +1,26 @@
+# ---- Secrets: never commit ------------------------------------------------
+# Keys live only in portal/.env.local (local) and in Vercel / Supabase settings.
+.env
+.env.*
+!.env.example
+!.env.local.example
+
+# ---- Dependencies and build output ----------------------------------------
+node_modules/
+.next/
+.next-check/
+out/
+build/
+*.tsbuildinfo
+.vercel/
+
+# ---- Local tooling ---------------------------------------------------------
+.DS_Store
+*.log
+.claude/
+supabase/.temp/
+
+# ---- Downloaded call recordings (patient audio) -----------------------------
+*.ogg
+*.wav
+*.mp3
