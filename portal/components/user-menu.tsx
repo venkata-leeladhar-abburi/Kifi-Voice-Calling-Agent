@@ -37,7 +37,7 @@ export function UserMenu() {
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild>
-          <Link href="/reset-password">
+          <Link href="/account/password">
             <KeyRound /> Change password
           </Link>
         </DropdownMenuItem>
