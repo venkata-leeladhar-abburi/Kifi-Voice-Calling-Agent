@@ -7,9 +7,10 @@ import { requireStaff } from "@/lib/staff";
 import { createClient } from "@/lib/supabase/server";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
-  const staff = await requireStaff();
   const supabase = await createClient();
-  const [{ data: settings }, cookieStore] = await Promise.all([
+  // Run the staff check and the hospital name lookup at the same time (RLS returns nothing to non-staff anyway).
+  const [staff, { data: settings }, cookieStore] = await Promise.all([
+    requireStaff(),
     supabase.from("hospital_settings").select("name").eq("id", 1).maybeSingle(),
     cookies(),
   ]);

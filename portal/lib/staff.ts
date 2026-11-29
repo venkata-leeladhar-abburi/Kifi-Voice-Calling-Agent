@@ -22,9 +22,13 @@ type Session =
 // cache(): one lookup per request, however many components ask.
 export const getSession = cache(async (): Promise<Session> => {
   const supabase = await createClient();
-  const { data: auth } = await supabase.auth.getUser();
-  const user = auth.user;
-  if (!user) return { status: "signed_out" };
+  // getClaims() verifies the login token's signature locally (the project uses ES256 signing keys), so pages don't
+  // wait for a round trip to Supabase Auth on every request. A tampered or expired token is rejected here, and the
+  // database still enforces RLS with the same token.
+  const { data: auth } = await supabase.auth.getClaims();
+  const claims = auth?.claims;
+  if (!claims?.sub) return { status: "signed_out" };
+  const user = { id: claims.sub, email: typeof claims.email === "string" ? claims.email : null };
 
   const { data: profile, error } = await supabase
     .from("staff_profiles")

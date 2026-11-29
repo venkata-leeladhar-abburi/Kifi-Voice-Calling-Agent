@@ -104,6 +104,7 @@ Portal phases: 1 sign-in & layout · 2 Today board & appointment page · 3 live 
 | 17 | Emergency transfer dropped (first test) | Both transfer destinations were the **same phone Asha was calling** | Use a different phone for each destination | ✅ |
 | 18 | Emergency transfer dropped (to another phone) | `transfer_handoff: indeterminate / call_ended` after 10 s. Most likely the trial account allows **1 call at a time** (a transfer needs 2) | Ask Vobiz; top up to leave trial | ⏳ open |
 | 19 | Callers hear broken/choppy audio; recordings clear | Damage happens after Rasen, on the phone path (Vobiz trial route or Vobiz↔Rasen link). All 3 destination phones affected | Support tickets to Vobiz and Rasen with call IDs | ⏳ open |
+| 21 | Deployed portal slow to open pages | Vercel ran the server code in the USA (default `iad1`); Supabase is in Mumbai (`ap-south-1`): 4–6 round trips of ~0.25 s per page. Login check also called Supabase Auth on every page | `portal/vercel.json` → `regions: ["bom1"]` (Mumbai); login verified locally with `getClaims()` (ES256 keys); layout queries in parallel | ✅ |
 | 20 | Picking a carrier | Twilio: no Indian numbers. Plivo: needs GST/COI/Udyam. Exotel: trial PIN + KYC/enablement for streaming. Tata Smartflo: no trial, 3-month minimum | Vobiz: individual KYC (Aadhaar + PAN), cheapest | ✅ |
 
 ---
