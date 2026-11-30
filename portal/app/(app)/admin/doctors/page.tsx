@@ -30,7 +30,7 @@ export default async function DoctorsPage({ searchParams }: { searchParams: Prom
       <PageHeader title="Doctors" description="Profiles, weekly OPD schedules and leaves." actions={<AddDoctorButton departments={depts.data ?? []} />} />
       <div className="mb-5"><SearchBox placeholder="Name, code or department, then Enter" /></div>
       <div className="overflow-x-auto rounded-[20px] bg-card">
-        <table className="w-full text-sm">
+        <table className="rtable w-full text-sm">
           <caption className="sr-only">Doctors</caption>
           <thead className="text-left text-xs text-muted-foreground">
             <tr className="border-b">
@@ -53,10 +53,10 @@ export default async function DoctorsPage({ searchParams }: { searchParams: Prom
                   </span>
                 </td>
                 <td className="px-3 py-3">{deptName.get(d.department_code) ?? d.department_code}</td>
-                <td className="hidden px-3 py-3 md:table-cell">{d.designation ?? "—"}</td>
-                <td className="px-3 py-3 text-right tabular-nums">Rs {d.consultation_fee}</td>
-                <td className="hidden px-3 py-3 text-right tabular-nums sm:table-cell">{d.slot_minutes} min</td>
-                <td className="px-4 py-3"><DoctorActiveSwitch id={d.id} name={d.full_name} active={d.is_active} /></td>
+                <td data-label="Designation" className="rt-show hidden px-3 py-3 md:table-cell">{d.designation ?? "—"}</td>
+                <td data-label="Fee" className="px-3 py-3 text-right tabular-nums">Rs {d.consultation_fee}</td>
+                <td data-label="Slot length" className="rt-show hidden px-3 py-3 text-right tabular-nums sm:table-cell">{d.slot_minutes} min</td>
+                <td className="rt-end px-4 py-3"><DoctorActiveSwitch id={d.id} name={d.full_name} active={d.is_active} /></td>
               </tr>
             ))}
             {rows.length === 0 ? <tr><td colSpan={6} className="px-4 py-12 text-center text-muted-foreground">No doctors match.</td></tr> : null}

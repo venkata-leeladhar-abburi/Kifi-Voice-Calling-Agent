@@ -20,7 +20,7 @@ export function WalkInList({ rows, bookingWindowDays }: { rows: Appointment[]; b
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+            <table className="rtable w-full text-sm">
               <caption className="sr-only">Today&apos;s walk-in patients</caption>
               <thead className="text-left text-xs text-muted-foreground">
                 <tr className="border-b">
@@ -40,11 +40,11 @@ export function WalkInList({ rows, bookingWindowDays }: { rows: Appointment[]; b
                       <span className="block text-xs text-muted-foreground">{patientLine(a)} · <span className="font-mono">{a.booking_code}</span></span>
                       <span className="block text-xs"><PhoneReveal phone={a.phone} /></span>
                     </td>
-                    <td className="hidden px-3 py-3 md:table-cell">
+                    <td className="rt-show hidden px-3 py-3 md:table-cell">
                       {a.doctor_name}
                       <span className="block text-xs text-muted-foreground">{a.department_name}{a.room ? ` · Room ${a.room}` : ""}</span>
                     </td>
-                    <td className="px-3 py-3"><StatusBadge status={a.status} /></td>
+                    <td className="rt-end px-3 py-3"><StatusBadge status={a.status} /></td>
                     <td className="px-4 py-3"><AppointmentActions appt={a} bookingWindowDays={bookingWindowDays} /></td>
                   </tr>
                 ))}

@@ -209,3 +209,25 @@ html { scrollbar-color: #c9cac5 transparent; -webkit-tap-highlight-color: transp
 .slot-striped {
   background-image: repeating-linear-gradient(135deg, #f1f1f0 0 6px, #e4e4e1 6px 12px);
 }
+
+/* Responsive tables: below 768px each row becomes a card.
+   First cell top-left, .rt-end top-right (usually the status), the rest stacked full width.
+   data-label="…" prints a label beside short values; .rt-show reveals a cell the desktop table hides at this width. */
+@media (max-width: 767.98px) {
+  .rtable thead { display: none; }
+  .rtable, .rtable > tbody { display: block; width: 100%; }
+  .rtable > tbody > tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 12px;
+    row-gap: 8px;
+    padding: 16px;
+  }
+  .rtable > tbody > tr > td { display: block; grid-column: 1 / -1; min-width: 0; padding: 0 !important; text-align: left !important; white-space: normal; max-width: none; }
+  .rtable > tbody > tr > td:first-child { grid-column: 1; grid-row: 1; }
+  .rtable > tbody > tr > td.rt-end { grid-column: 2; grid-row: 1; justify-self: end; align-self: start; }
+  .rtable > tbody > tr > td[data-label] { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .rtable > tbody > tr > td[data-label]::before { content: attr(data-label); flex-shrink: 0; font-size: 0.8125rem; color: var(--muted-foreground); }
+  .rtable > tbody > tr > td.hidden:not(.rt-show) { display: none; }
+  .rtable > tbody > tr > td[colspan] { grid-column: 1 / -1; text-align: center !important; padding: 32px 0 !important; }
+}

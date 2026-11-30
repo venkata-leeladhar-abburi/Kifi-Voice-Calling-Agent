@@ -24,7 +24,7 @@ export function ScheduleControls({
 
   return (
     <div className="mb-5 flex flex-wrap items-center gap-2">
-      <div className="w-64">
+      <div className="w-full sm:w-64">
         <Combobox
           value={dept}
           onChange={(v) => go({ dept: v })}
@@ -32,18 +32,18 @@ export function ScheduleControls({
           searchPlaceholder="Department"
         />
       </div>
-      <div className="flex items-center gap-1">
+      <div className="flex min-w-0 flex-1 items-center gap-1 sm:flex-none">
         <Button variant="outline" size="icon" aria-label={view === "week" ? "Previous week" : "Previous day"} onClick={() => go({ date: addDays(date, -step) })}>
           <ChevronLeft />
         </Button>
         <label className="sr-only" htmlFor="sched-date">Date</label>
-        <Input id="sched-date" type="date" value={date} onChange={(e) => e.target.value && go({ date: e.target.value })} className="w-40 tabular-nums" />
+        <Input id="sched-date" type="date" value={date} onChange={(e) => e.target.value && go({ date: e.target.value })} className="w-full min-w-0 tabular-nums sm:w-40" />
         <Button variant="outline" size="icon" aria-label={view === "week" ? "Next week" : "Next day"} onClick={() => go({ date: addDays(date, step) })}>
           <ChevronRight />
         </Button>
         {date !== today ? <Button variant="ghost" onClick={() => go({ date: today })}>Today</Button> : null}
       </div>
-      <div className="ml-auto inline-flex rounded-lg border bg-card p-1" role="group" aria-label="View">
+      <div className="ml-auto inline-flex rounded-full bg-white p-1" role="group" aria-label="View">
         {(["day", "week"] as const).map((v) => (
           <button
             key={v}
@@ -51,8 +51,8 @@ export function ScheduleControls({
             aria-pressed={view === v}
             onClick={() => go({ view: v })}
             className={cn(
-              "h-8 rounded-md px-4 text-sm font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/40",
-              view === v ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground",
+              "h-9 rounded-full px-4 text-sm font-medium transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/40",
+              view === v ? "bg-[var(--forest)] text-white" : "text-muted-foreground hover:text-foreground",
             )}
           >
             {v === "day" ? "Day" : "Week"}

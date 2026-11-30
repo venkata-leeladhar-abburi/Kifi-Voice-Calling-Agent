@@ -61,7 +61,7 @@ export default async function PatientsPage({ searchParams }: { searchParams: Pro
       ) : (
         <>
           <div className="overflow-x-auto rounded-[20px] bg-card">
-            <table className="w-full text-sm">
+            <table className="rtable w-full text-sm">
               <caption className="sr-only">Patients</caption>
               <thead className="text-left text-xs text-muted-foreground">
                 <tr className="border-b">
@@ -89,10 +89,10 @@ export default async function PatientsPage({ searchParams }: { searchParams: Pro
                         </span>
                       ) : null}
                     </td>
-                    <td className="px-3 py-3 text-right tabular-nums">{p.total[0]?.count ?? 0}</td>
-                    <td className="px-3 py-3 text-right tabular-nums">{p.upcoming[0]?.count || <span className="text-muted-foreground">0</span>}</td>
-                    <td className="px-3 py-3 text-right tabular-nums">{p.no_show_count ? <span className="font-medium text-red-700">{p.no_show_count}</span> : <span className="text-muted-foreground">0</span>}</td>
-                    <td className="hidden px-4 py-3 text-muted-foreground md:table-cell">{formatStampIST(p.created_at)}</td>
+                    <td data-label="Appointments" className="px-3 py-3 text-right tabular-nums">{p.total[0]?.count ?? 0}</td>
+                    <td data-label="Upcoming" className="px-3 py-3 text-right tabular-nums">{p.upcoming[0]?.count || <span className="text-muted-foreground">0</span>}</td>
+                    <td data-label="No-shows" className="px-3 py-3 text-right tabular-nums">{p.no_show_count ? <span className="font-medium text-red-700">{p.no_show_count}</span> : <span className="text-muted-foreground">0</span>}</td>
+                    <td data-label="First seen" className="rt-show hidden px-4 py-3 text-muted-foreground md:table-cell">{formatStampIST(p.created_at)}</td>
                   </tr>
                 ))}
               </tbody>

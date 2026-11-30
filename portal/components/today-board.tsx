@@ -239,7 +239,7 @@ export function TodayBoard({ rows, today, graceMinutes, bookingWindowDays, aiTod
                 </button>
                 {isCollapsed ? null : (
                   <div className="overflow-x-auto">
-                    <table className="w-full text-sm">
+                    <table className="rtable w-full text-sm">
                       <caption className="sr-only">Appointments with {g.name} today</caption>
                       <thead className="text-left text-xs text-muted-foreground">
                         <tr className="border-b">
@@ -285,10 +285,10 @@ export function TodayBoard({ rows, today, graceMinutes, bookingWindowDays, aiTod
                                 </span>
                                 <span className="mt-0.5 block text-xs xl:hidden"><PhoneReveal phone={a.phone} /></span>
                               </td>
-                              <td className="hidden px-3 py-3 font-mono text-[13px] font-semibold tabular-nums md:table-cell">{a.booking_code}</td>
+                              <td data-label="Booking code" className="rt-show hidden px-3 py-3 font-mono text-[13px] font-semibold tabular-nums md:table-cell">{a.booking_code}</td>
                               <td className="hidden px-3 py-3 xl:table-cell"><PhoneReveal phone={a.phone} /></td>
                               <td className="hidden px-3 py-3 xl:table-cell"><SourceBadge source={a.source} /></td>
-                              <td className="px-3 py-3">
+                              <td className="rt-end px-3 py-3">
                                 <StatusBadge status={a.status} />
                                 {a.status === "booked" || a.status === "confirmed" ? (
                                   <ReminderBadge status={a.reminder_status} className="mt-1 flex" />

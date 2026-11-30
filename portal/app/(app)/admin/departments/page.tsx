@@ -23,7 +23,7 @@ export default async function DepartmentsPage() {
     <div className="w-full">
       <PageHeader title="Departments" description="Names, locations and OPD rules. Asha uses these on every call." />
       <div className="overflow-x-auto rounded-[20px] bg-card">
-        <table className="w-full text-sm">
+        <table className="rtable w-full text-sm">
           <caption className="sr-only">Departments</caption>
           <thead className="text-left text-xs text-muted-foreground">
             <tr className="border-b">
@@ -43,16 +43,16 @@ export default async function DepartmentsPage() {
                   <span className="font-medium text-foreground">{d.name}</span>
                   <span className="block text-xs text-muted-foreground"><span className="font-mono">{d.code}</span>{d.name_hi ? ` · ${d.name_hi}` : ""}</span>
                 </td>
-                <td className="hidden px-3 py-3 md:table-cell">{d.location || "—"}</td>
-                <td className="px-3 py-3 text-right tabular-nums">{d.doctors}</td>
-                <td className="hidden px-3 py-3 text-right tabular-nums sm:table-cell">{d.slot_minutes} min</td>
-                <td className="hidden px-3 py-3 sm:table-cell">{d.sunday_opd ? "Open" : "Closed"}</td>
+                <td data-label="Location" className="rt-show hidden px-3 py-3 md:table-cell">{d.location || "—"}</td>
+                <td data-label="Doctors" className="px-3 py-3 text-right tabular-nums">{d.doctors}</td>
+                <td data-label="Slot length" className="rt-show hidden px-3 py-3 text-right tabular-nums sm:table-cell">{d.slot_minutes} min</td>
+                <td data-label="Sunday OPD" className="rt-show hidden px-3 py-3 sm:table-cell">{d.sunday_opd ? "Open" : "Closed"}</td>
                 <td className="px-3 py-3">
                   <span className={cn("inline-flex h-7 items-center rounded-full px-3 text-xs font-medium", d.is_active ? "bg-[#dcead0] text-[#2c5519]" : "bg-[#ececea] text-[#585a55]")}>
                     {d.is_active ? "Active" : "Inactive"}
                   </span>
                 </td>
-                <td className="px-4 py-3 text-right"><DepartmentEdit dept={d} /></td>
+                <td className="rt-end px-4 py-3 text-right"><DepartmentEdit dept={d} /></td>
               </tr>
             ))}
           </tbody>

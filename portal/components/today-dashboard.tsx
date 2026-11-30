@@ -13,7 +13,7 @@ const focus = "outline-none focus-visible:ring-3 focus-visible:ring-ring/40";
 
 export function TodayDashboard({ data }: { data: DashboardData }) {
   return (
-    <div className="grid gap-5">
+    <div className="grid grid-cols-1 gap-5">
       {/* Heading row */}
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 pt-5 pb-5">
         <div className="min-w-0">
@@ -31,15 +31,15 @@ export function TodayDashboard({ data }: { data: DashboardData }) {
       </div>
 
       {/* Row 1 */}
-      <div className="grid gap-5 lg:grid-cols-2 xl:h-[408px] xl:grid-cols-[minmax(0,2.25fr)_minmax(0,1fr)_minmax(0,1.03fr)]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 xl:h-[408px] xl:grid-cols-[minmax(0,2.25fr)_minmax(0,1fr)_minmax(0,1.03fr)]">
         <Overview data={data} />
         <Doctors doctors={data.doctors} />
         <Upcoming data={data} />
       </div>
 
       {/* Row 2 */}
-      <div className="grid gap-5 lg:grid-cols-2 xl:h-[408px] xl:grid-cols-[minmax(0,0.93fr)_minmax(0,2.25fr)_minmax(0,1.1fr)]">
-        <div className="grid gap-5 xl:grid-rows-[190px_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 xl:h-[408px] xl:grid-cols-[minmax(0,0.93fr)_minmax(0,2.25fr)_minmax(0,1.1fr)]">
+        <div className="grid min-w-0 grid-cols-1 gap-5 xl:grid-rows-[190px_minmax(0,1fr)]">
           <AshaShare asha={data.asha} />
           <OpdHours opd={data.opd} />
         </div>

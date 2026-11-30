@@ -46,7 +46,7 @@ export default async function PatientPage({ params }: { params: Promise<{ id: st
       <p className="px-6 py-8 text-center text-sm text-muted-foreground">{empty}</p>
     ) : (
       <div className="overflow-x-auto">
-        <table className="w-full text-sm">
+        <table className="rtable w-full text-sm">
           <thead className="text-left text-xs text-muted-foreground">
             <tr className="border-b">
               <th scope="col" className="px-4 py-2 font-medium">When</th>
@@ -63,9 +63,9 @@ export default async function PatientPage({ params }: { params: Promise<{ id: st
                 <td className="px-4 py-3 whitespace-nowrap"><span className="font-medium">{fmtDay(a.appt_date)}</span><span className="block text-xs text-muted-foreground tabular-nums">{a.time_label}</span></td>
                 <td className="px-3 py-3"><Link href={`/appointments/${a.id}`} className="font-mono text-[13px] font-semibold hover:text-primary hover:underline">{a.booking_code}</Link></td>
                 <td className="px-3 py-3">{a.patient_name}<span className="block text-xs text-muted-foreground">{patientLine(a)}</span></td>
-                <td className="hidden px-3 py-3 md:table-cell">{a.doctor_name}<span className="block text-xs text-muted-foreground">{a.department_name}</span></td>
+                <td className="rt-show hidden px-3 py-3 md:table-cell">{a.doctor_name}<span className="block text-xs text-muted-foreground">{a.department_name}</span></td>
                 <td className="hidden px-3 py-3 lg:table-cell"><SourceBadge source={a.source} /></td>
-                <td className="px-4 py-3"><StatusBadge status={a.status} /></td>
+                <td className="rt-end px-4 py-3"><StatusBadge status={a.status} /></td>
               </tr>
             ))}
           </tbody>
@@ -91,8 +91,8 @@ export default async function PatientPage({ params }: { params: Promise<{ id: st
       </div>
 
       {p.booking_paused ? (
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-amber-200 bg-amber-50 p-4">
-          <p className="flex items-start gap-2 text-sm text-amber-900">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-[20px] bg-[#f6ecc8] p-5">
+          <p className="flex items-start gap-2 text-sm text-[#523f0c]">
             <PauseCircle className="mt-0.5 size-4 shrink-0" />
             <span>
               <span className="font-medium">Phone booking is paused</span> after {p.no_show_count} missed appointments

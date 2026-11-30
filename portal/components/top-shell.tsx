@@ -68,12 +68,13 @@ function BookButton({ className }: { className?: string }) {
     <Link
       href="/book"
       className={cn(
-        "hidden h-11 shrink-0 items-center gap-2 rounded-[12px] bg-[var(--forest)] px-4 text-[15px] font-medium text-white transition-colors hover:bg-[#1b3113] sm:inline-flex",
+        "inline-flex h-11 w-11 shrink-0 items-center justify-center gap-2 rounded-[12px] bg-[var(--forest)] text-[15px] font-medium text-white transition-colors hover:bg-[#1b3113] sm:w-auto sm:px-4",
         focus,
         className,
       )}
     >
-      <CalendarPlus className="size-[18px]" strokeWidth={1.75} aria-hidden /> Book
+      <CalendarPlus className="size-[18px]" strokeWidth={1.75} aria-hidden />
+      <span className="sr-only sm:not-sr-only">Book</span>
     </Link>
   );
 }

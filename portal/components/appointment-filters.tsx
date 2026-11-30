@@ -50,7 +50,7 @@ export function AppointmentFilters({
       <div className="flex flex-wrap items-end gap-3">
         <form
           role="search"
-          className="relative min-w-64 flex-1"
+          className="relative min-w-0 basis-full sm:min-w-64 sm:flex-1 sm:basis-0"
           onSubmit={(e) => {
             e.preventDefault();
             set({ q: q.trim() || null });
@@ -60,15 +60,15 @@ export function AppointmentFilters({
           <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input id="appt-q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Booking code, phone or patient name, then Enter" className="pl-9" />
         </form>
-        <div className="grid gap-1">
+        <div className="grid min-w-0 flex-1 gap-1 sm:flex-none">
           <Label htmlFor="from" className="text-xs text-muted-foreground">From</Label>
-          <Input id="from" type="date" value={allDates ? "" : from} onChange={(e) => e.target.value && set({ from: e.target.value })} className="w-40 tabular-nums" />
+          <Input id="from" type="date" value={allDates ? "" : from} onChange={(e) => e.target.value && set({ from: e.target.value })} className="w-full tabular-nums sm:w-40" />
         </div>
-        <div className="grid gap-1">
+        <div className="grid min-w-0 flex-1 gap-1 sm:flex-none">
           <Label htmlFor="to" className="text-xs text-muted-foreground">To</Label>
-          <Input id="to" type="date" value={allDates ? "" : to} onChange={(e) => e.target.value && set({ to: e.target.value })} className="w-40 tabular-nums" />
+          <Input id="to" type="date" value={allDates ? "" : to} onChange={(e) => e.target.value && set({ to: e.target.value })} className="w-full tabular-nums sm:w-40" />
         </div>
-        <Button variant="outline" asChild>
+        <Button variant="outline" asChild className="w-full sm:w-auto">
           <a href={exportHref} download><Download /> Excel</a>
         </Button>
       </div>
@@ -91,23 +91,23 @@ export function AppointmentFilters({
             </button>
           );
         })}
-        <span className="mx-1 h-5 w-px bg-border" aria-hidden />
+        <span className="mx-1 hidden h-5 w-px bg-border sm:block" aria-hidden />
         <Select value={dept} onValueChange={(v) => set({ dept: v, doctor: null })}>
-          <SelectTrigger aria-label="Department" className={cn("h-9 min-w-40 bg-card", dept !== "all" && "border-primary/50 bg-accent")}><SelectValue /></SelectTrigger>
+          <SelectTrigger aria-label="Department" className={cn("h-10 w-full basis-full bg-card sm:w-auto sm:min-w-40 sm:basis-auto", dept !== "all" && "border-primary/50 bg-accent")}><SelectValue /></SelectTrigger>
           <SelectContent>
             <SelectItem value="all">All departments</SelectItem>
             {departments.map((d) => <SelectItem key={d.code} value={d.code}>{d.name}</SelectItem>)}
           </SelectContent>
         </Select>
         <Select value={doctor} onValueChange={(v) => set({ doctor: v })}>
-          <SelectTrigger aria-label="Doctor" className={cn("h-9 min-w-40 bg-card", doctor !== "all" && "border-primary/50 bg-accent")}><SelectValue /></SelectTrigger>
+          <SelectTrigger aria-label="Doctor" className={cn("h-10 w-full basis-full bg-card sm:w-auto sm:min-w-40 sm:basis-auto", doctor !== "all" && "border-primary/50 bg-accent")}><SelectValue /></SelectTrigger>
           <SelectContent>
             <SelectItem value="all">All doctors</SelectItem>
             {doctors.filter((d) => dept === "all" || d.department_code === dept).map((d) => <SelectItem key={d.id} value={d.id}>{d.full_name}</SelectItem>)}
           </SelectContent>
         </Select>
         <Select value={source} onValueChange={(v) => set({ source: v })}>
-          <SelectTrigger aria-label="Source" className={cn("h-9 min-w-36 bg-card", source !== "all" && "border-primary/50 bg-accent")}><SelectValue /></SelectTrigger>
+          <SelectTrigger aria-label="Source" className={cn("h-10 w-full basis-full bg-card sm:w-auto sm:min-w-36 sm:basis-auto", source !== "all" && "border-primary/50 bg-accent")}><SelectValue /></SelectTrigger>
           <SelectContent>
             <SelectItem value="all">All sources</SelectItem>
             {(Object.keys(SOURCE_LABEL) as Source[]).map((s) => <SelectItem key={s} value={s}>{SOURCE_LABEL[s]}</SelectItem>)}

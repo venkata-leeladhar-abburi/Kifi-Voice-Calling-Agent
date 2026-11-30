@@ -64,7 +64,7 @@ export default async function AppointmentsPage({ searchParams }: { searchParams:
       ) : (
         <>
           <div className="overflow-x-auto rounded-[20px] bg-card">
-            <table className="w-full text-sm">
+            <table className="rtable w-full text-sm">
               <caption className="sr-only">Appointments</caption>
               <thead className="text-left text-xs text-muted-foreground">
                 <tr className="border-b">
@@ -84,7 +84,7 @@ export default async function AppointmentsPage({ searchParams }: { searchParams:
                       <span className="font-medium tabular-nums">{a.time_label}</span>
                       <span className="block text-xs text-muted-foreground">{fmtDay(a.appt_date)}</span>
                     </td>
-                    <td className="px-3 py-3">
+                    <td data-label="Booking code" className="px-3 py-3">
                       <Link href={`/appointments/${a.id}`} className="font-mono text-[13px] font-semibold tabular-nums hover:text-primary hover:underline">
                         {a.booking_code}
                       </Link>
@@ -93,13 +93,13 @@ export default async function AppointmentsPage({ searchParams }: { searchParams:
                       <Link href={`/appointments/${a.id}`} className="font-medium hover:text-primary hover:underline">{a.patient_name}</Link>
                       <span className="block text-xs text-muted-foreground">{patientLine(a)}</span>
                     </td>
-                    <td className="hidden px-3 py-3 lg:table-cell">
+                    <td className="rt-show hidden px-3 py-3 lg:table-cell">
                       {a.doctor_name}
                       <span className="block text-xs text-muted-foreground">{a.department_name}</span>
                     </td>
-                    <td className="hidden px-3 py-3 xl:table-cell"><PhoneReveal phone={a.phone} /></td>
+                    <td data-label="Phone" className="rt-show hidden px-3 py-3 xl:table-cell"><PhoneReveal phone={a.phone} /></td>
                     <td className="hidden px-3 py-3 md:table-cell"><SourceBadge source={a.source} /></td>
-                    <td className="px-4 py-3"><StatusBadge status={a.status} /></td>
+                    <td className="rt-end px-4 py-3"><StatusBadge status={a.status} /></td>
                   </tr>
                 ))}
               </tbody>

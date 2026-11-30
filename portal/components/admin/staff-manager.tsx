@@ -46,7 +46,7 @@ export function StaffManager({ staff, me, canManage }: { staff: Member[]; me: st
         <Button onClick={openAdd} disabled={!canManage}><UserPlus /> Add staff</Button>
       </div>
       <div className="overflow-x-auto rounded-[20px] bg-card">
-        <table className="w-full text-sm">
+        <table className="rtable w-full text-sm">
           <caption className="sr-only">Staff with portal access</caption>
           <thead className="text-left text-xs text-muted-foreground">
             <tr className="border-b">
@@ -91,8 +91,8 @@ export function StaffManager({ staff, me, canManage }: { staff: Member[]; me: st
                       </Select>
                     )}
                   </td>
-                  <td className="hidden px-3 py-3 text-muted-foreground md:table-cell">{formatStampIST(m.created_at)}</td>
-                  <td className="px-4 py-3 text-right">
+                  <td data-label="Added" className="rt-show hidden px-3 py-3 text-muted-foreground md:table-cell">{formatStampIST(m.created_at)}</td>
+                  <td className="rt-end px-4 py-3 text-right">
                     {self ? null : (
                       <Button variant="ghost" size="sm" className="text-destructive hover:bg-destructive/5 hover:text-destructive" disabled={!canManage} onClick={() => setRemoving(m)}>
                         <Trash2 /> Remove

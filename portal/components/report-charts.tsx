@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { formatInTimeZone } from "date-fns-tz";
 import {
   Bar, BarChart, CartesianGrid, Cell, LabelList, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis,
@@ -47,6 +47,7 @@ export function ReportCharts({ data, from, to }: { data: ReportSummary; from: st
   });
   const peakHour = Math.max(0, ...hours.map((h) => h.total));
   const totals = { ai: sum(days, "ai"), reception: sum(days, "reception"), walk_in: sum(days, "walk_in") };
+  const narrow = useNarrow();
 
   return (
     <div className="grid gap-5">
@@ -136,7 +137,7 @@ export function ReportCharts({ data, from, to }: { data: ReportSummary; from: st
           <ResponsiveContainer width="100%" height={260}>
             <BarChart data={hours} margin={{ top: 26, right: 8, bottom: 0, left: -8 }} barCategoryGap={4}>
               <CartesianGrid vertical={false} stroke={INK.grid} />
-              <XAxis dataKey="short" tick={AXIS_TICK} tickLine={false} axisLine={{ stroke: INK.grid }} interval={0} />
+              <XAxis dataKey="short" tick={AXIS_TICK} tickLine={false} axisLine={{ stroke: INK.grid }} interval={narrow ? 1 : 0} />
               <YAxis allowDecimals={false} tick={AXIS_TICK} tickLine={false} axisLine={false} width={40} />
               <Tooltip
                 cursor={{ fill: INK.track, radius: 8 } as object}
@@ -172,6 +173,19 @@ export function ReportCharts({ data, from, to }: { data: ReportSummary; from: st
   );
 }
 
+/** True below 640px, so charts can give the plot more room on phones. */
+function useNarrow() {
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 639.98px)");
+    const update = () => setNarrow(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  return narrow;
+}
+
 function sum<T extends Record<string, unknown>>(rows: T[], key: keyof T) {
   return rows.reduce((s, r) => s + Number(r[key] ?? 0), 0);
 }
@@ -182,12 +196,13 @@ type Row = Record<string, string | number>;
 function HBar({
   data, dataKey, nameKey, format, tipLabel, extra,
 }: { data: Row[]; dataKey: string; nameKey: string; format: (v: number) => string; tipLabel: string; extra?: (row: Row) => string }) {
+  const narrow = useNarrow();
   const height = Math.max(130, data.length * 44 + 16);
   return (
     <ResponsiveContainer width="100%" height={height}>
       <BarChart data={data} layout="vertical" margin={{ top: 4, right: 52, bottom: 4, left: 4 }} barCategoryGap={10}>
         <XAxis type="number" hide domain={[0, "dataMax"]} />
-        <YAxis type="category" dataKey={nameKey} tick={{ fill: INK.secondary, fontSize: 14 }} tickLine={false} axisLine={false} width={150} interval={0} />
+        <YAxis type="category" dataKey={nameKey} tick={{ fill: INK.secondary, fontSize: narrow ? 12 : 14 }} tickLine={false} axisLine={false} width={narrow ? 96 : 150} interval={0} />
         <Tooltip
           cursor={false}
           content={({ active, payload }) => {

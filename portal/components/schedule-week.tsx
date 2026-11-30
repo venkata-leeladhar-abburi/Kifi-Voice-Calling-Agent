@@ -11,11 +11,11 @@ export function ScheduleWeek({ rows, days, today, dept }: { rows: WeekRow[]; day
   }
   return (
     <div className="overflow-x-auto rounded-[20px] bg-card">
-      <table className="w-full text-sm">
+      <table className="w-full min-w-[720px] text-sm">
         <caption className="sr-only">Booked and total slots per doctor per day</caption>
         <thead>
           <tr className="border-b">
-            <th scope="col" className="w-56 px-4 py-3 text-left text-xs font-medium text-muted-foreground">Doctor</th>
+            <th scope="col" className="sticky left-0 z-10 w-36 bg-card px-4 py-3 text-left text-xs font-medium text-muted-foreground sm:w-56">Doctor</th>
             {days.map((d) => (
               <th key={d} scope="col" className={cn("px-2 py-3 text-center text-xs font-medium", d === today ? "text-primary" : "text-muted-foreground")}>
                 <span className="block">{formatInTimeZone(dateAtNoonIST(d), TZ, "EEE")}</span>
@@ -27,7 +27,7 @@ export function ScheduleWeek({ rows, days, today, dept }: { rows: WeekRow[]; day
         <tbody className="divide-y">
           {rows.map((r) => (
             <tr key={r.id}>
-              <th scope="row" className="px-4 py-3 text-left">
+              <th scope="row" className="sticky left-0 z-10 bg-card px-4 py-3 text-left shadow-[1px_0_0_var(--border)] sm:shadow-none">
                 <span className="block font-medium">{r.name}</span>
                 {r.room ? <span className="block text-xs font-normal text-muted-foreground">Room {r.room}</span> : null}
               </th>

@@ -41,14 +41,14 @@ export function ReportRange({ from, to, today }: { from: string; to: string; tod
           );
         })}
       </div>
-      <div className="flex items-end gap-2">
-        <div className="grid gap-1">
+      <div className="flex w-full items-end gap-2 sm:w-auto">
+        <div className="grid min-w-0 flex-1 gap-1 sm:flex-none">
           <Label htmlFor="rfrom" className="text-xs text-muted-foreground">From</Label>
-          <Input id="rfrom" type="date" value={from} max={to} onChange={(e) => e.target.value && set({ from: e.target.value })} className="w-40 tabular-nums" />
+          <Input id="rfrom" type="date" value={from} max={to} onChange={(e) => e.target.value && set({ from: e.target.value })} className="w-full tabular-nums sm:w-40" />
         </div>
-        <div className="grid gap-1">
+        <div className="grid min-w-0 flex-1 gap-1 sm:flex-none">
           <Label htmlFor="rto" className="text-xs text-muted-foreground">To</Label>
-          <Input id="rto" type="date" value={to} min={from} onChange={(e) => e.target.value && set({ to: e.target.value })} className="w-40 tabular-nums" />
+          <Input id="rto" type="date" value={to} min={from} onChange={(e) => e.target.value && set({ to: e.target.value })} className="w-full tabular-nums sm:w-40" />
         </div>
       </div>
       <Button variant="outline" asChild className="ml-auto">

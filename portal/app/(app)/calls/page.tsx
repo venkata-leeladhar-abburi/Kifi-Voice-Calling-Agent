@@ -88,7 +88,7 @@ export default async function CallsPage({ searchParams }: { searchParams: Promis
       ) : (
         <>
           <div className="overflow-x-auto rounded-[20px] bg-card">
-            <table className="w-full text-sm">
+            <table className="rtable w-full text-sm">
               <caption className="sr-only">Calls</caption>
               <thead className="text-left text-xs text-muted-foreground">
                 <tr className="border-b">
@@ -109,13 +109,13 @@ export default async function CallsPage({ searchParams }: { searchParams: Promis
                       {c.started_at ? formatStampIST(c.started_at) : "Unknown time"}
                     </td>
                     <td className="hidden px-3 py-3 capitalize text-muted-foreground sm:table-cell">{c.direction ?? "—"}</td>
-                    <td className="px-3 py-3 tabular-nums text-muted-foreground">{c.phone ? maskPhone(c.phone) : "—"}</td>
-                    <td className="px-3 py-3 text-right tabular-nums">{duration(c.duration_seconds)}</td>
-                    <td className="px-3 py-3"><OutcomeBadge outcome={c.outcome} /></td>
-                    <td className="hidden max-w-[340px] px-3 py-3 lg:table-cell">
+                    <td data-label="Phone" className="px-3 py-3 tabular-nums text-muted-foreground">{c.phone ? maskPhone(c.phone) : "—"}</td>
+                    <td data-label="Length" className="px-3 py-3 text-right tabular-nums">{duration(c.duration_seconds)}</td>
+                    <td className="rt-end px-3 py-3"><OutcomeBadge outcome={c.outcome} /></td>
+                    <td className="rt-show hidden max-w-[340px] px-3 py-3 lg:table-cell">
                       <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">{c.summary || "No summary"}</p>
                     </td>
-                    <td className="hidden px-3 py-3 md:table-cell">
+                    <td data-label="Booking" className="rt-show hidden px-3 py-3 md:table-cell">
                       {c.appointments ? (
                         <Link href={`/appointments/${c.appointments.id}`} className="font-mono text-[13px] font-semibold hover:text-primary hover:underline">{c.appointments.booking_code}</Link>
                       ) : <span className="text-muted-foreground">—</span>}
@@ -124,7 +124,7 @@ export default async function CallsPage({ searchParams }: { searchParams: Promis
                       <Link
                         href={linkFor(c.id)}
                         scroll={false}
-                        className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[var(--forest)] px-4 text-sm font-medium whitespace-nowrap text-white transition-colors hover:bg-[#1b3113] focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+                        className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full bg-[var(--forest)] px-4 text-sm font-medium whitespace-nowrap text-white md:h-9 md:w-auto transition-colors hover:bg-[#1b3113] focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
                         aria-label={`View call details${c.started_at ? `, ${formatStampIST(c.started_at)}` : ""}`}
                       >
                         View call <ChevronRight className="size-4" aria-hidden />

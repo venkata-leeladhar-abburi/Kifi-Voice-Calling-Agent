@@ -87,7 +87,7 @@ export default async function RemindersPage({ searchParams }: { searchParams: Pr
             </div>
           ) : (
             <div className="overflow-x-auto rounded-[20px] bg-card">
-              <table className="w-full text-sm">
+              <table className="rtable w-full text-sm">
                 <caption className="sr-only">Patients to call with a reminder</caption>
                 <thead className="text-left text-xs text-muted-foreground">
                   <tr className="border-b">
@@ -103,9 +103,9 @@ export default async function RemindersPage({ searchParams }: { searchParams: Pr
                     <tr key={r.booking_code}>
                       <td className="px-4 py-3 font-medium tabular-nums">{r.appointment_time}</td>
                       <td className="px-3 py-3">{r.patient_name}</td>
-                      <td className="px-3 py-3 tabular-nums">{formatPhone(r.phone)}</td>
-                      <td className="hidden px-3 py-3 md:table-cell">{r.doctor_name}<span className="block text-xs text-muted-foreground">{r.department}</span></td>
-                      <td className="px-4 py-3 font-mono text-[13px] font-semibold">{r.booking_code}</td>
+                      <td data-label="Phone" className="px-3 py-3 tabular-nums">{formatPhone(r.phone)}</td>
+                      <td className="rt-show hidden px-3 py-3 md:table-cell">{r.doctor_name}<span className="block text-xs text-muted-foreground">{r.department}</span></td>
+                      <td data-label="Booking code" className="px-4 py-3 font-mono text-[13px] font-semibold">{r.booking_code}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -117,7 +117,7 @@ export default async function RemindersPage({ searchParams }: { searchParams: Pr
         <div className="rounded-[20px] bg-card px-6 py-14 text-center text-sm text-muted-foreground">No appointments tomorrow yet.</div>
       ) : (
         <div className="overflow-x-auto rounded-[20px] bg-card">
-          <table className="w-full text-sm">
+          <table className="rtable w-full text-sm">
             <caption className="sr-only">Tomorrow&apos;s appointments and reminder answers</caption>
             <thead className="text-left text-xs text-muted-foreground">
               <tr className="border-b">
@@ -136,11 +136,11 @@ export default async function RemindersPage({ searchParams }: { searchParams: Pr
                     <Link href={`/appointments/${a.id}`} className="font-medium hover:text-primary hover:underline">{a.patient_name}</Link>
                     <span className="block font-mono text-xs text-muted-foreground">{a.booking_code}</span>
                   </td>
-                  <td className="hidden px-3 py-3 md:table-cell">{a.doctor_name}</td>
+                  <td className="rt-show hidden px-3 py-3 md:table-cell">{a.doctor_name}</td>
                   <td className="px-3 py-3">
                     {a.reminder_status === "not_needed" ? <span className="text-xs text-muted-foreground">Not needed</span> : <ReminderBadge status={a.reminder_status} />}
                   </td>
-                  <td className="px-4 py-3"><StatusBadge status={a.status} /></td>
+                  <td className="rt-end px-4 py-3"><StatusBadge status={a.status} /></td>
                 </tr>
               ))}
             </tbody>
