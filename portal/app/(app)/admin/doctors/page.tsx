@@ -26,10 +26,10 @@ export default async function DoctorsPage({ searchParams }: { searchParams: Prom
   );
 
   return (
-    <div className="mx-auto max-w-6xl">
+    <div className="w-full">
       <PageHeader title="Doctors" description="Profiles, weekly OPD schedules and leaves." actions={<AddDoctorButton departments={depts.data ?? []} />} />
       <div className="mb-5"><SearchBox placeholder="Name, code or department, then Enter" /></div>
-      <div className="overflow-x-auto rounded-xl border bg-card">
+      <div className="overflow-x-auto rounded-[20px] bg-card">
         <table className="w-full text-sm">
           <caption className="sr-only">Doctors</caption>
           <thead className="text-left text-xs text-muted-foreground">

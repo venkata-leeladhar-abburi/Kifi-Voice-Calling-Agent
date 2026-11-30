@@ -14,7 +14,7 @@ export default async function SettingsPage() {
     return <p role="alert" className="rounded-lg border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm text-destructive">Couldn&apos;t load settings: {error?.message ?? "no settings row"}</p>;
   }
   return (
-    <div className="mx-auto max-w-4xl">
+    <div className="w-full">
       <PageHeader title="Settings" description={`Hospital-wide details and booking rules. Last changed ${formatStampIST(s.updated_at)}.`} />
       <SettingsForm
         initial={{

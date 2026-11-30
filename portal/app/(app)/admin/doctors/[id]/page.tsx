@@ -56,7 +56,7 @@ export default async function DoctorPage({ params, searchParams }: { params: Pro
   ];
 
   return (
-    <div className="mx-auto max-w-5xl">
+    <div className="w-full">
       <Link href="/admin/doctors" className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground">
         <ArrowLeft className="size-4" /> Doctors
       </Link>

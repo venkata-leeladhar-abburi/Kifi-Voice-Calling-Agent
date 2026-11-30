@@ -38,7 +38,7 @@ export default async function AppointmentsPage({ searchParams }: { searchParams:
   const fmtDay = (d: string) => formatInTimeZone(dateAtNoonIST(d), TZ, "EEE, d MMM");
 
   return (
-    <div className="mx-auto max-w-7xl">
+    <div className="w-full">
       <PageHeader title="Appointments" description="Every booking from Asha, reception and walk-ins." />
       <AppointmentFilters
         key={f.q}
@@ -57,13 +57,13 @@ export default async function AppointmentsPage({ searchParams }: { searchParams:
       {list.error ? (
         <p role="alert" className="rounded-lg border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm text-destructive">{list.error.message}</p>
       ) : rows.length === 0 ? (
-        <div className="rounded-xl border border-dashed bg-card px-6 py-16 text-center">
+        <div className="rounded-[20px] bg-card px-6 py-16 text-center">
           <p className="font-medium">No appointments match.</p>
           <p className="mt-1 text-sm text-muted-foreground">Try a wider date range or fewer filters.</p>
         </div>
       ) : (
         <>
-          <div className="overflow-x-auto rounded-xl border bg-card">
+          <div className="overflow-x-auto rounded-[20px] bg-card">
             <table className="w-full text-sm">
               <caption className="sr-only">Appointments</caption>
               <thead className="text-left text-xs text-muted-foreground">

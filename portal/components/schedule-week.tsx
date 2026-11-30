@@ -7,10 +7,10 @@ export type WeekRow = { id: string; name: string; room: string | null; days: { d
 
 export function ScheduleWeek({ rows, days, today, dept }: { rows: WeekRow[]; days: string[]; today: string; dept: string }) {
   if (rows.length === 0) {
-    return <div className="rounded-xl border border-dashed bg-card px-6 py-16 text-center text-sm text-muted-foreground">No active doctors in this department.</div>;
+    return <div className="rounded-[20px] bg-card px-6 py-16 text-center text-sm text-muted-foreground">No active doctors in this department.</div>;
   }
   return (
-    <div className="overflow-x-auto rounded-xl border bg-card">
+    <div className="overflow-x-auto rounded-[20px] bg-card">
       <table className="w-full text-sm">
         <caption className="sr-only">Booked and total slots per doctor per day</caption>
         <thead>

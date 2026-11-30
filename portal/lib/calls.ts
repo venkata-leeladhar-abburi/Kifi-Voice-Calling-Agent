@@ -25,13 +25,13 @@ export const OUTCOME_LABEL: Record<string, string> = {
 };
 
 export const OUTCOME_STYLE: Record<string, string> = {
-  booked: "bg-green-50 text-green-700 ring-green-600/20",
-  rescheduled: "bg-blue-50 text-blue-700 ring-blue-600/20",
-  cancelled: "bg-slate-100 text-slate-600 ring-slate-500/20",
-  info: "bg-sky-50 text-sky-700 ring-sky-600/20",
-  emergency: "bg-red-600 text-white ring-red-700",
-  transferred: "bg-violet-50 text-violet-700 ring-violet-600/20",
-  not_connected: "bg-amber-50 text-amber-800 ring-amber-600/25",
+  booked: "bg-[#dcead0] text-[#2c5519] ring-transparent",
+  rescheduled: "bg-[#e3eeee] text-[#2a5654] ring-transparent",
+  cancelled: "bg-[#ececea] text-[#585a55] ring-transparent",
+  info: "bg-[#e6ebf1] text-[#33506b] ring-transparent",
+  emergency: "bg-[#c8372f] text-white ring-transparent",
+  transferred: "bg-[#f0e1f1] text-[#633a69] ring-transparent",
+  not_connected: "bg-[#f6ecc8] text-[#644d0f] ring-transparent",
 };
 
 export function duration(sec: number | null | undefined): string {

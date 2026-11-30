@@ -7,9 +7,9 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       <main className="flex flex-1 items-center justify-center px-4 py-12">
         <div className="w-full max-w-[400px]">
           <div className="mb-8 flex items-center gap-3">
-            <BrandMark className="size-10" />
+            <BrandMark />
             <div className="leading-tight">
-              <p className="font-semibold text-foreground">{HOSPITAL_NAME}</p>
+              <p className="text-lg font-semibold text-foreground">{HOSPITAL_NAME}</p>
               <p className="text-sm text-muted-foreground">{PORTAL_NAME}</p>
             </div>
           </div>

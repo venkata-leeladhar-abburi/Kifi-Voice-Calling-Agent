@@ -21,7 +21,7 @@ export function ReportRange({ from, to, today }: { from: string; to: string; tod
     { label: "Last 90 days", from: addDays(today, -89), to: today },
   ];
   return (
-    <div className="mb-6 flex flex-wrap items-end gap-3 rounded-xl border bg-card p-4">
+    <div className="mb-5 flex flex-wrap items-end gap-3 rounded-[20px] bg-card p-5">
       <div className="flex flex-wrap gap-2" role="group" aria-label="Date range">
         {presets.map((p) => {
           const active = p.from === from && p.to === to;
@@ -32,8 +32,8 @@ export function ReportRange({ from, to, today }: { from: string; to: string; tod
               aria-pressed={active}
               onClick={() => set({ from: p.from, to: p.to })}
               className={cn(
-                "h-10 rounded-lg border px-3 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/40",
-                active ? "border-primary bg-accent font-medium text-accent-foreground" : "bg-card hover:bg-secondary",
+                "h-10 rounded-full border px-4 text-sm transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/40",
+                active ? "border-[var(--forest)] bg-[var(--forest)] font-medium text-white" : "bg-white hover:bg-[var(--tile)]",
               )}
             >
               {p.label}

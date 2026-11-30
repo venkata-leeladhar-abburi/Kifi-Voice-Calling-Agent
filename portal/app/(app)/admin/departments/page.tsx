@@ -20,9 +20,9 @@ export default async function DepartmentsPage() {
   }));
 
   return (
-    <div className="mx-auto max-w-6xl">
+    <div className="w-full">
       <PageHeader title="Departments" description="Names, locations and OPD rules. Asha uses these on every call." />
-      <div className="overflow-x-auto rounded-xl border bg-card">
+      <div className="overflow-x-auto rounded-[20px] bg-card">
         <table className="w-full text-sm">
           <caption className="sr-only">Departments</caption>
           <thead className="text-left text-xs text-muted-foreground">
@@ -48,7 +48,7 @@ export default async function DepartmentsPage() {
                 <td className="hidden px-3 py-3 text-right tabular-nums sm:table-cell">{d.slot_minutes} min</td>
                 <td className="hidden px-3 py-3 sm:table-cell">{d.sunday_opd ? "Open" : "Closed"}</td>
                 <td className="px-3 py-3">
-                  <span className={cn("inline-flex h-6 items-center rounded-full px-2.5 text-xs font-medium ring-1 ring-inset", d.is_active ? "bg-green-50 text-green-700 ring-green-600/20" : "bg-slate-100 text-slate-600 ring-slate-500/20")}>
+                  <span className={cn("inline-flex h-7 items-center rounded-full px-3 text-xs font-medium", d.is_active ? "bg-[#dcead0] text-[#2c5519]" : "bg-[#ececea] text-[#585a55]")}>
                     {d.is_active ? "Active" : "Inactive"}
                   </span>
                 </td>

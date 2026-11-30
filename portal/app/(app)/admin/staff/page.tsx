@@ -15,7 +15,7 @@ export default async function StaffPage() {
   const { data } = await supabase.from("staff_profiles").select("user_id, full_name, email, role, created_at").order("created_at");
   const canManage = hasServiceKey();
   return (
-    <div className="mx-auto max-w-4xl">
+    <div className="w-full">
       <PageHeader title="Staff" description="Who can sign in to this portal." />
       {!canManage ? <KeyMissingBanner what="add or remove staff logins" /> : null}
       <StaffManager staff={(data ?? []) as never} me={me.userId} canManage={canManage} />

@@ -4,7 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 
 export function ComingSoon({ title, description, phase, features }: { title: string; description: string; phase: number; features: string[] }) {
   return (
-    <div className="mx-auto max-w-5xl">
+    <div className="w-full">
       <PageHeader title={title} description={description} />
       <Card>
         <CardContent className="flex flex-col gap-5 py-2 sm:flex-row sm:items-start">

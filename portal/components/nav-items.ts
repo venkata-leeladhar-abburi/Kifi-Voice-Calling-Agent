@@ -10,7 +10,7 @@ export const NAV: NavGroup[] = [
   {
     label: "Front desk",
     items: [
-      { href: "/", label: "Today", icon: LayoutDashboard },
+      { href: "/", label: "Dashboard", icon: LayoutDashboard },
       { href: "/appointments", label: "Appointments", icon: CalendarDays },
       { href: "/book", label: "Book", icon: CalendarPlus },
       { href: "/walk-in", label: "Walk-in", icon: UserPlus },

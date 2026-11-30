@@ -18,7 +18,7 @@ export default async function HolidaysPage() {
     (data ?? []).forEach((a) => (bookedCounts[a.appt_date] = (bookedCounts[a.appt_date] ?? 0) + 1));
   }
   return (
-    <div className="mx-auto max-w-5xl">
+    <div className="w-full">
       <PageHeader title="Holidays" description="Days the OPD is closed. Adding one blocks that day's free slots; Asha tells callers the hospital is closed." />
       <HolidaysEditor holidays={holidays ?? []} today={today} bookedCounts={bookedCounts} />
     </div>

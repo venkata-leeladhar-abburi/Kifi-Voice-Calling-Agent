@@ -267,7 +267,7 @@ function Chips({ value, onChange, options }: { value: string | null; onChange: (
           onClick={() => onChange(v)}
           className={cn(
             "h-10 flex-1 rounded-lg border px-2 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/40",
-            value === v ? "border-primary bg-accent font-medium text-accent-foreground" : "bg-card hover:bg-secondary",
+            value === v ? "border-[var(--forest)] bg-[var(--forest)] font-medium text-white" : "bg-white hover:bg-[var(--tile)]",
           )}
         >
           {l}

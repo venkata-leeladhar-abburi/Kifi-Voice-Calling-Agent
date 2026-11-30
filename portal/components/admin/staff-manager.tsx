@@ -45,7 +45,7 @@ export function StaffManager({ staff, me, canManage }: { staff: Member[]; me: st
       <div className="mb-5 flex justify-end">
         <Button onClick={openAdd} disabled={!canManage}><UserPlus /> Add staff</Button>
       </div>
-      <div className="overflow-x-auto rounded-xl border bg-card">
+      <div className="overflow-x-auto rounded-[20px] bg-card">
         <table className="w-full text-sm">
           <caption className="sr-only">Staff with portal access</caption>
           <thead className="text-left text-xs text-muted-foreground">

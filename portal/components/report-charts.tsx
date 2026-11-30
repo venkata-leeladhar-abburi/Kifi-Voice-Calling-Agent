@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { formatInTimeZone } from "date-fns-tz";
 import {
-  Bar, BarChart, CartesianGrid, LabelList, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis,
+  Bar, BarChart, CartesianGrid, Cell, LabelList, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from "recharts";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { OUTCOME_LABEL } from "@/lib/calls";
@@ -11,15 +11,18 @@ import { fillDays, hourLabel, pct, type ReportSummary } from "@/lib/report";
 import { TZ, dateAtNoonIST } from "@/lib/time";
 import { cn } from "@/lib/utils";
 
-// Validated with the dataviz palette checker (light surface, all pairs): lightness, chroma, colour-blind separation, contrast.
+// Sage palette, validated with the dataviz checker on the #fafafa card (all pairs pass lightness, chroma, colour-blind
+// separation and the normal-vision floor). Gold sits under 3:1 on the card, so the legend carries values and every
+// chart has a Table view.
 const SERIES = {
-  ai: { color: "#0d9488", label: "Asha (AI)" },
-  reception: { color: "#6250d6", label: "Reception" },
-  walk_in: { color: "#eb6834", label: "Walk-in" },
+  ai: { color: "#3f7a2a", label: "Asha (AI)" },
+  reception: { color: "#a05ca8", label: "Reception" },
+  walk_in: { color: "#c8901a", label: "Walk-in" },
 } as const;
-const SINGLE = "#0d9488";
-const INK = { primary: "#0f172a", secondary: "#475569", muted: "#64748b", grid: "#e2e8f0", surface: "#ffffff" };
-const AXIS_TICK = { fill: INK.muted, fontSize: 12 };
+const SINGLE = "#6f8f57";
+const PEAK = "#0d1f08";
+const INK = { primary: "#141513", secondary: "#4a4c48", muted: "#676964", grid: "#e7e7e4", surface: "#fafafa", track: "#f1f1f0" };
+const AXIS_TICK = { fill: INK.muted, fontSize: 13 };
 
 const shortDay = (d: string) => formatInTimeZone(dateAtNoonIST(d), TZ, "d MMM");
 const longDay = (d: string) => formatInTimeZone(dateAtNoonIST(d), TZ, "EEE, d MMM");
@@ -46,7 +49,7 @@ export function ReportCharts({ data, from, to }: { data: ReportSummary; from: st
   const totals = { ai: sum(days, "ai"), reception: sum(days, "reception"), walk_in: sum(days, "walk_in") };
 
   return (
-    <div className="grid gap-6">
+    <div className="grid gap-5">
       <ChartCard
         title="Bookings per day"
         description="By who made the booking. Rescheduled bookings count once."
@@ -57,7 +60,7 @@ export function ReportCharts({ data, from, to }: { data: ReportSummary; from: st
           rows: days.filter((d) => d.ai + d.reception + d.walk_in > 0).map((d) => [longDay(d.day), d.ai, d.reception, d.walk_in]),
         }}
       >
-        <ResponsiveContainer width="100%" height={280}>
+        <ResponsiveContainer width="100%" height={300}>
           <LineChart data={days} margin={{ top: 8, right: 16, bottom: 0, left: -8 }}>
             <CartesianGrid vertical={false} stroke={INK.grid} />
             <XAxis dataKey="day" tickFormatter={shortDay} tick={AXIS_TICK} tickLine={false} axisLine={{ stroke: INK.grid }} minTickGap={28} />
@@ -73,14 +76,14 @@ export function ReportCharts({ data, from, to }: { data: ReportSummary; from: st
             {(Object.keys(SERIES) as (keyof typeof SERIES)[]).map((k) => (
               <Line
                 key={k}
-                type="linear"
+                type="monotone"
                 dataKey={k}
                 stroke={SERIES[k].color}
-                strokeWidth={2}
+                strokeWidth={2.5}
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                dot={days.length <= 14 ? { r: 4, fill: SERIES[k].color, stroke: INK.surface, strokeWidth: 2 } : false}
-                activeDot={{ r: 5, fill: SERIES[k].color, stroke: INK.surface, strokeWidth: 2 }}
+                dot={days.length <= 14 ? { r: 4.5, fill: SERIES[k].color, stroke: INK.surface, strokeWidth: 2 } : false}
+                activeDot={{ r: 6, fill: SERIES[k].color, stroke: INK.surface, strokeWidth: 2 }}
                 isAnimationActive={false}
               />
             ))}
@@ -88,7 +91,7 @@ export function ReportCharts({ data, from, to }: { data: ReportSummary; from: st
         </ResponsiveContainer>
       </ChartCard>
 
-      <div className="grid gap-6 xl:grid-cols-2">
+      <div className="grid gap-5 xl:grid-cols-2">
         <ChartCard
           title="Bookings by department"
           description="Where patients are going."
@@ -131,19 +134,22 @@ export function ReportCharts({ data, from, to }: { data: ReportSummary; from: st
           table={{ head: ["Hour", "Appointments"], rows: hours.filter((h) => h.total > 0).map((h) => [h.label, h.total]) }}
         >
           <ResponsiveContainer width="100%" height={260}>
-            <BarChart data={hours} margin={{ top: 22, right: 8, bottom: 0, left: -8 }} barCategoryGap={2}>
+            <BarChart data={hours} margin={{ top: 26, right: 8, bottom: 0, left: -8 }} barCategoryGap={4}>
               <CartesianGrid vertical={false} stroke={INK.grid} />
               <XAxis dataKey="short" tick={AXIS_TICK} tickLine={false} axisLine={{ stroke: INK.grid }} interval={0} />
               <YAxis allowDecimals={false} tick={AXIS_TICK} tickLine={false} axisLine={false} width={40} />
               <Tooltip
-                cursor={{ fill: "#f1f5f9" }}
+                cursor={{ fill: INK.track, radius: 8 } as object}
                 content={({ active, payload }) =>
                   active && payload?.length ? (
                     <TipBox title={String(payload[0].payload.label)} rows={[{ color: SINGLE, label: "Appointments", value: Number(payload[0].value) }]} />
                   ) : null
                 }
               />
-              <Bar dataKey="total" fill={SINGLE} radius={[4, 4, 0, 0]} maxBarSize={24} isAnimationActive={false}>
+              <Bar dataKey="total" radius={[8, 8, 3, 3]} maxBarSize={30} isAnimationActive={false}>
+                {hours.map((h) => (
+                  <Cell key={h.hour} fill={peakHour && h.total === peakHour ? PEAK : SINGLE} />
+                ))}
                 <LabelList
                   dataKey="total"
                   position="top"
@@ -151,7 +157,7 @@ export function ReportCharts({ data, from, to }: { data: ReportSummary; from: st
                     const v = Number(p.value);
                     if (!peakHour || v !== peakHour) return null;
                     return (
-                      <text x={Number(p.x) + Number(p.width) / 2} y={Number(p.y) - 6} textAnchor="middle" fontSize={12} fontWeight={600} fill={INK.primary}>
+                      <text x={Number(p.x) + Number(p.width) / 2} y={Number(p.y) - 8} textAnchor="middle" fontSize={13} fontWeight={700} fill={INK.primary}>
                         {v}
                       </text>
                     );
@@ -176,22 +182,22 @@ type Row = Record<string, string | number>;
 function HBar({
   data, dataKey, nameKey, format, tipLabel, extra,
 }: { data: Row[]; dataKey: string; nameKey: string; format: (v: number) => string; tipLabel: string; extra?: (row: Row) => string }) {
-  const height = Math.max(120, data.length * 34 + 16);
+  const height = Math.max(130, data.length * 44 + 16);
   return (
     <ResponsiveContainer width="100%" height={height}>
-      <BarChart data={data} layout="vertical" margin={{ top: 4, right: 48, bottom: 4, left: 4 }} barCategoryGap={2}>
+      <BarChart data={data} layout="vertical" margin={{ top: 4, right: 52, bottom: 4, left: 4 }} barCategoryGap={10}>
         <XAxis type="number" hide domain={[0, "dataMax"]} />
-        <YAxis type="category" dataKey={nameKey} tick={{ fill: INK.secondary, fontSize: 12 }} tickLine={false} axisLine={{ stroke: INK.grid }} width={150} interval={0} />
+        <YAxis type="category" dataKey={nameKey} tick={{ fill: INK.secondary, fontSize: 14 }} tickLine={false} axisLine={false} width={150} interval={0} />
         <Tooltip
-          cursor={{ fill: "#f1f5f9" }}
+          cursor={false}
           content={({ active, payload }) => {
             if (!active || !payload?.length) return null;
             const row = payload[0].payload as Row;
             return <TipBox title={String(row[nameKey])} rows={[{ color: SINGLE, label: tipLabel, value: format(Number(row[dataKey])) }]} note={extra?.(row)} />;
           }}
         />
-        <Bar dataKey={dataKey} fill={SINGLE} radius={[0, 4, 4, 0]} maxBarSize={20} isAnimationActive={false}>
-          <LabelList dataKey={dataKey} position="right" offset={6} formatter={(v) => format(Number(v))} style={{ fill: INK.primary, fontSize: 12, fontWeight: 500 }} />
+        <Bar dataKey={dataKey} fill={SINGLE} radius={[3, 10, 10, 3]} maxBarSize={22} background={{ fill: INK.track, radius: 10 } as object} isAnimationActive={false}>
+          <LabelList dataKey={dataKey} position="right" offset={10} formatter={(v) => format(Number(v))} style={{ fill: INK.primary, fontSize: 14, fontWeight: 600 }} />
         </Bar>
       </BarChart>
     </ResponsiveContainer>
@@ -200,12 +206,12 @@ function HBar({
 
 function TipBox({ title, rows, note }: { title: string; rows: { color: string; label: string; value: number | string }[]; note?: string }) {
   return (
-    <div className="min-w-40 rounded-lg border bg-white px-3 py-2 text-xs shadow-md">
-      <p className="mb-1.5 font-medium text-foreground">{title}</p>
+    <div className="min-w-44 rounded-[14px] bg-white px-3.5 py-2.5 text-sm shadow-[0_12px_32px_-8px_rgb(20_21_19/0.22)] ring-1 ring-black/5">
+      <p className="mb-1.5 font-semibold text-foreground">{title}</p>
       <ul className="grid gap-1">
         {rows.map((r) => (
           <li key={r.label} className="flex items-center gap-2">
-            <span className="h-0.5 w-3 rounded-full" style={{ backgroundColor: r.color }} aria-hidden />
+            <span className="size-2.5 rounded-full" style={{ backgroundColor: r.color }} aria-hidden />
             <span className="text-muted-foreground">{r.label}</span>
             <span className="ml-auto font-semibold text-foreground tabular-nums">{r.value}</span>
           </li>
@@ -236,14 +242,14 @@ function ChartCard({
           <CardDescription className="mt-1">{description}</CardDescription>
         </div>
         {empty ? null : (
-          <div className="inline-flex shrink-0 rounded-lg border p-0.5 text-xs" role="group" aria-label={`${title} view`}>
+          <div className="inline-flex shrink-0 rounded-full bg-[var(--tile)] p-1 text-sm" role="group" aria-label={`${title} view`}>
             {(["chart", "table"] as const).map((v) => (
               <button
                 key={v}
                 type="button"
                 aria-pressed={view === v}
                 onClick={() => setView(v)}
-                className={cn("h-7 rounded-md px-2.5 font-medium capitalize outline-none focus-visible:ring-3 focus-visible:ring-ring/40", view === v ? "bg-secondary text-foreground" : "text-muted-foreground hover:text-foreground")}
+                className={cn("h-8 rounded-full px-3.5 font-medium capitalize transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/40", view === v ? "bg-[var(--forest)] text-white" : "text-muted-foreground hover:text-foreground")}
               >
                 {v}
               </button>
@@ -253,9 +259,9 @@ function ChartCard({
       </CardHeader>
       <CardContent>
         {empty ? (
-          <p className="flex h-40 items-center justify-center rounded-lg border border-dashed px-6 text-center text-sm text-muted-foreground">{emptyText}</p>
+          <p className="flex h-44 items-center justify-center rounded-2xl bg-[var(--tile)] px-6 text-center text-base text-muted-foreground">{emptyText}</p>
         ) : view === "table" ? (
-          <div className="max-h-80 overflow-auto rounded-lg border">
+          <div className="max-h-80 overflow-auto rounded-2xl bg-white">
             <table className="w-full text-sm">
               <caption className="sr-only">{title}</caption>
               <thead className="sticky top-0 bg-card text-left text-xs text-muted-foreground">
@@ -271,10 +277,10 @@ function ChartCard({
         ) : (
           <>
             {legend ? (
-              <ul className="mb-3 flex flex-wrap gap-x-5 gap-y-1 text-sm" aria-label="Legend">
+              <ul className="mb-4 flex flex-wrap gap-2" aria-label="Legend">
                 {legend.map((l) => (
-                  <li key={l.label} className="flex items-center gap-2">
-                    <span className="h-0.5 w-4 rounded-full" style={{ backgroundColor: l.color }} aria-hidden />
+                  <li key={l.label} className="flex items-center gap-2 rounded-full bg-[var(--tile)] py-1.5 pr-3.5 pl-3 text-sm">
+                    <span className="size-2.5 rounded-full" style={{ backgroundColor: l.color }} aria-hidden />
                     <span className="text-muted-foreground">{l.label}</span>
                     <span className="font-semibold text-foreground tabular-nums">{l.value}</span>
                   </li>

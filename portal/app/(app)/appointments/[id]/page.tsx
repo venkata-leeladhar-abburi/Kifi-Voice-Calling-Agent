@@ -74,7 +74,7 @@ export default async function AppointmentPage({ params }: Params) {
   const nxt = next.data as { id: string; booking_code: string; date_label: string; time_label: string } | null;
 
   return (
-    <div className="mx-auto max-w-6xl">
+    <div className="w-full">
       <Link href="/" className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground">
         <ArrowLeft className="size-4" /> Today
       </Link>

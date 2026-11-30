@@ -2,22 +2,23 @@ import { BellRing, Check, PhoneMissed, Sparkles, X } from "lucide-react";
 import { REMINDER_LABEL, SOURCE_LABEL, STATUS_LABEL, type ReminderStatus, type Source, type Status } from "@/lib/appointments";
 import { cn } from "@/lib/utils";
 
-const base = "inline-flex h-6 items-center gap-1 rounded-full px-2.5 text-xs font-medium whitespace-nowrap ring-1 ring-inset";
+// Tinted pills with a dot, the same chip language as the dashboard's doctor badges.
+const base = "inline-flex h-7 items-center gap-1.5 rounded-full px-3 text-xs font-medium whitespace-nowrap";
 
 const STATUS_STYLE: Record<Status, string> = {
-  booked: "bg-blue-50 text-blue-700 ring-blue-600/20",
-  confirmed: "bg-teal-50 text-teal-800 ring-teal-600/25",
-  arrived: "bg-amber-50 text-amber-800 ring-amber-600/25",
-  in_consultation: "bg-violet-50 text-violet-700 ring-violet-600/20",
-  completed: "bg-green-50 text-green-700 ring-green-600/20",
-  no_show: "bg-red-50 text-red-700 ring-red-600/20",
-  cancelled: "bg-slate-100 text-slate-600 ring-slate-500/20",
-  rescheduled: "bg-transparent text-slate-600 ring-slate-400/60",
+  booked: "bg-[#e3eeee] text-[#2a5654]",
+  confirmed: "bg-[#e6efdb] text-[#3a5826]",
+  arrived: "bg-[#f6ecc8] text-[#644d0f]",
+  in_consultation: "bg-[#f0e1f1] text-[#633a69]",
+  completed: "bg-[#dcead0] text-[#2c5519]",
+  no_show: "bg-[#fae3e1] text-[#9a2d27]",
+  cancelled: "bg-[#ececea] text-[#585a55]",
+  rescheduled: "bg-transparent text-[#585a55] ring-1 ring-inset ring-[#c9cac5]",
 };
 
 const DOT: Record<Status, string> = {
-  booked: "bg-blue-500", confirmed: "bg-teal-600", arrived: "bg-amber-500", in_consultation: "bg-violet-500",
-  completed: "bg-green-600", no_show: "bg-red-500", cancelled: "bg-slate-400", rescheduled: "bg-slate-400",
+  booked: "bg-[#3b8f8a]", confirmed: "bg-[#6b9a46]", arrived: "bg-[#d7a91f]", in_consultation: "bg-[#a868af]",
+  completed: "bg-[#4f8a2e]", no_show: "bg-[#e5484d]", cancelled: "bg-[#9a9c97]", rescheduled: "bg-[#9a9c97]",
 };
 
 export function StatusBadge({ status, className }: { status: Status; className?: string }) {
@@ -32,19 +33,19 @@ export function StatusBadge({ status, className }: { status: Status; className?:
 export function SourceBadge({ source, className }: { source: Source; className?: string }) {
   if (source === "voice_agent") {
     return (
-      <span className={cn(base, "bg-white text-teal-800 ring-teal-600/50", className)}>
-        <Sparkles className="size-3" aria-hidden /> AI
-        <span className="sr-only"> (booked by Asha)</span>
+      <span className={cn(base, "bg-[var(--forest)] text-white", className)}>
+        <Sparkles className="size-3" aria-hidden /> Asha
+        <span className="sr-only"> (booked by the AI receptionist)</span>
       </span>
     );
   }
-  return <span className={cn(base, "bg-slate-50 text-slate-700 ring-slate-400/30", className)}>{SOURCE_LABEL[source]}</span>;
+  return <span className={cn(base, "bg-[var(--tile)] text-[#4a4c48]", className)}>{SOURCE_LABEL[source]}</span>;
 }
 
 const REMINDER_STYLE: Partial<Record<ReminderStatus, { cls: string; icon: React.ElementType }>> = {
-  confirmed: { cls: "text-teal-700", icon: Check },
-  declined: { cls: "text-red-700", icon: X },
-  no_answer: { cls: "text-amber-700", icon: PhoneMissed },
+  confirmed: { cls: "text-[#3a5826]", icon: Check },
+  declined: { cls: "text-[#9a2d27]", icon: X },
+  no_answer: { cls: "text-[#7a5a0c]", icon: PhoneMissed },
   pending: { cls: "text-muted-foreground", icon: BellRing },
 };
 

@@ -14,7 +14,7 @@ export function CallFilters({ from, to }: { from: string; to: string }) {
   const outcome = params.get("outcome") ?? "all";
   const any = ["from", "to", "outcome"].some((k) => params.has(k));
   return (
-    <div className="mb-5 flex flex-wrap items-end gap-3 rounded-xl border bg-card p-4">
+    <div className="mb-5 flex flex-wrap items-end gap-3 rounded-[20px] bg-card p-4">
       <div className="grid gap-1">
         <Label htmlFor="cfrom" className="text-xs text-muted-foreground">From</Label>
         <Input id="cfrom" type="date" value={from} onChange={(e) => e.target.value && set({ from: e.target.value })} className="w-40 tabular-nums" />

@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
-import { AppShell } from "@/components/app-shell";
 import { StaffProvider } from "@/components/staff-provider";
+import { TopShell } from "@/components/top-shell";
 import { HOSPITAL_NAME } from "@/lib/brand";
 import { SIDEBAR_COOKIE } from "@/lib/sidebar";
 import { requireStaff } from "@/lib/staff";
@@ -17,9 +17,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
 
   return (
     <StaffProvider staff={staff}>
-      <AppShell hospitalName={settings?.name ?? HOSPITAL_NAME} initialCollapsed={cookieStore.get(SIDEBAR_COOKIE)?.value === "1"}>
+      <TopShell hospitalName={settings?.name ?? HOSPITAL_NAME} initialCollapsed={cookieStore.get(SIDEBAR_COOKIE)?.value === "1"}>
         {children}
-      </AppShell>
+      </TopShell>
     </StaffProvider>
   );
 }

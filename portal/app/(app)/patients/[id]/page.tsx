@@ -74,7 +74,7 @@ export default async function PatientPage({ params }: { params: Promise<{ id: st
     );
 
   return (
-    <div className="mx-auto max-w-6xl">
+    <div className="w-full">
       <Link href="/patients" className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground">
         <ArrowLeft className="size-4" /> Patients
       </Link>
@@ -110,7 +110,7 @@ export default async function PatientPage({ params }: { params: Promise<{ id: st
           ["Completed", rows.filter((a) => a.status === "completed").length],
           ["No-shows", p.no_show_count],
         ].map(([l, v]) => (
-          <div key={l} className="rounded-xl border bg-card p-4">
+          <div key={l} className="rounded-[20px] bg-card p-4">
             <p className="text-sm text-muted-foreground">{l}</p>
             <p className="mt-1 text-2xl font-semibold tabular-nums">{v}</p>
           </div>

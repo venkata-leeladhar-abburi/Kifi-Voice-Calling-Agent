@@ -96,7 +96,7 @@ export function WalkInForm({ doctors }: { doctors: WalkInDoctor[] }) {
                     onClick={() => setGender(v)}
                     className={cn(
                       "h-10 flex-1 rounded-lg border px-2 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/40",
-                      gender === v ? "border-primary bg-accent font-medium text-accent-foreground" : "bg-card hover:bg-secondary",
+                      gender === v ? "border-[var(--forest)] bg-[var(--forest)] font-medium text-white" : "bg-white hover:bg-[var(--tile)]",
                     )}
                   >
                     {l}

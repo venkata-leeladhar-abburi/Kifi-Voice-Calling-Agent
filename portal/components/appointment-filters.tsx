@@ -46,7 +46,7 @@ export function AppointmentFilters({
   }
 
   return (
-    <div className="mb-5 grid gap-4 rounded-xl border bg-card p-4">
+    <div className="mb-5 grid gap-4 rounded-[20px] bg-card p-4">
       <div className="flex flex-wrap items-end gap-3">
         <form
           role="search"
@@ -84,7 +84,7 @@ export function AppointmentFilters({
               onClick={() => set({ from: r.from, to: r.to })}
               className={cn(
                 "h-8 rounded-full border px-3 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/40",
-                active ? "border-primary bg-accent font-medium text-accent-foreground" : "bg-card hover:bg-secondary",
+                active ? "border-[var(--forest)] bg-[var(--forest)] font-medium text-white" : "bg-white hover:bg-[var(--tile)]",
               )}
             >
               {r.label}

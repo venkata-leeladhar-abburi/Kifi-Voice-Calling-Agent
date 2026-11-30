@@ -115,7 +115,7 @@ export function SlotPicker({
             onClick={() => setPart(p.value)}
             className={cn(
               "h-9 rounded-full border px-3.5 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/40",
-              part === p.value ? "border-primary bg-accent font-medium text-accent-foreground" : "bg-card hover:bg-secondary",
+              part === p.value ? "border-[var(--forest)] bg-[var(--forest)] font-medium text-white" : "bg-white hover:bg-[var(--tile)]",
             )}
           >
             {p.label}

@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import { formatInTimeZone } from "date-fns-tz";
-import { Siren } from "lucide-react";
+import { CalendarCheck2, CalendarX2, CircleCheckBig, PhoneCall, Siren, Sparkles, Timer, UserX } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { ReportCharts } from "@/components/report-charts";
 import { ReportRange } from "@/components/report-range";
+import { StatTile } from "@/components/stat-tile";
 import { duration } from "@/lib/calls";
 import { daysBetween, parseRange, pct, type ReportSummary } from "@/lib/report";
 import { requireStaff } from "@/lib/staff";
 import { createClient } from "@/lib/supabase/server";
 import { TZ, dateAtNoonIST, todayIST } from "@/lib/time";
-import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Reports" };
 export const dynamic = "force-dynamic";
@@ -24,7 +24,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
   if (error || !data) {
     const missing = error && /report_summary|function/i.test(error.message);
     return (
-      <div className="mx-auto max-w-6xl">
+      <div className="w-full">
         <PageHeader title="Reports" />
         <p role="alert" className="rounded-lg border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm text-destructive">
           {missing
@@ -37,32 +37,25 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
 
   const r = data as ReportSummary;
   const attended = r.total - r.cancelled;
-  const tiles: { label: string; value: string; sub?: string; alert?: boolean }[] = [
-    { label: "Total bookings", value: String(r.total) },
-    { label: "Booked by Asha", value: `${pct(r.by_ai, r.total)}%`, sub: `${r.by_ai} of ${r.total}` },
-    { label: "Completed", value: String(r.completed), sub: r.total ? `${pct(r.completed, attended)}% of kept bookings` : undefined },
-    { label: "No-show rate", value: `${pct(r.no_shows, attended)}%`, sub: `${r.no_shows} no-shows` },
-    { label: "Cancellations", value: String(r.cancelled), sub: r.total ? `${pct(r.cancelled, r.total)}% of bookings` : undefined },
-    { label: "Calls handled", value: String(r.calls) },
-    { label: "Average call", value: r.calls ? duration(r.avg_call_sec) : "—", sub: r.calls ? "minutes:seconds" : undefined },
-    { label: "Emergencies detected", value: String(r.emergencies), alert: r.emergencies > 0 },
+  const tiles: { label: string; value: string; sub?: string; icon: React.ElementType; tone?: "asha" | "alert" }[] = [
+    { label: "Booked by Asha", value: `${pct(r.by_ai, r.total)}%`, sub: `${r.by_ai} of ${r.total} bookings`, icon: Sparkles, tone: "asha" },
+    { label: "Total bookings", value: String(r.total), sub: "by appointment date", icon: CalendarCheck2 },
+    { label: "Completed", value: String(r.completed), sub: r.total ? `${pct(r.completed, attended)}% of kept bookings` : "nothing yet", icon: CircleCheckBig },
+    { label: "No-show rate", value: `${pct(r.no_shows, attended)}%`, sub: `${r.no_shows} no-shows`, icon: UserX },
+    { label: "Cancellations", value: String(r.cancelled), sub: r.total ? `${pct(r.cancelled, r.total)}% of bookings` : "none", icon: CalendarX2 },
+    { label: "Calls handled", value: String(r.calls), sub: "answered by Asha", icon: PhoneCall },
+    { label: "Average call", value: r.calls ? duration(r.avg_call_sec) : "—", sub: r.calls ? "minutes:seconds" : "no calls yet", icon: Timer },
+    { label: "Emergencies detected", value: String(r.emergencies), sub: r.emergencies ? "review these calls" : "none in this range", icon: Siren, tone: r.emergencies > 0 ? "alert" : undefined },
   ];
 
   return (
-    <div className="mx-auto max-w-7xl">
+    <div className="w-full">
       <PageHeader title="Reports" description={`${fmt(from)} – ${fmt(to)} · ${daysBetween(from, to) + 1} days, by appointment date`} />
       <ReportRange from={from} to={to} today={todayIST()} />
 
-      <div className="mb-6 grid grid-cols-2 gap-3 md:grid-cols-4">
+      <div className="mb-5 grid grid-cols-2 gap-4 xl:grid-cols-4">
         {tiles.map((t) => (
-          <div key={t.label} className={cn("rounded-xl border bg-card p-4", t.alert && "border-red-200 bg-red-50")}>
-            <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
-              {t.alert ? <Siren className="size-4 text-red-600" aria-hidden /> : null}
-              {t.label}
-            </p>
-            <p className="mt-1 text-3xl font-semibold tracking-tight">{t.value}</p>
-            {t.sub ? <p className="mt-0.5 text-xs text-muted-foreground">{t.sub}</p> : null}
-          </div>
+          <StatTile key={t.label} label={t.label} value={t.value} note={t.sub} icon={t.icon} tone={t.tone} />
         ))}
       </div>
 

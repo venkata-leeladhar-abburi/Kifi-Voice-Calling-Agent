@@ -128,7 +128,7 @@ export function RescheduleDialog({ appt, bookingWindowDays, open, onOpenChange }
                         aria-pressed={selected?.id === s.id}
                         className={cn(
                           "h-9 min-w-20 rounded-md border px-2.5 text-sm tabular-nums outline-none focus-visible:ring-3 focus-visible:ring-ring/40",
-                          selected?.id === s.id ? "border-primary bg-accent font-semibold text-accent-foreground" : "bg-card hover:border-primary/50",
+                          selected?.id === s.id ? "border-[var(--forest)] bg-[var(--forest)] font-semibold text-white" : "bg-white hover:border-primary/50",
                         )}
                       >
                         {formatClock(s.start_time)}

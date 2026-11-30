@@ -24,6 +24,8 @@ type Props = {
   bookingWindowDays: number;
   aiToday: number;
   callsToday: number;
+  /** The dashboard above already shows these counts. */
+  hideKpis?: boolean;
 };
 
 const SEEN = new Set(["arrived", "in_consultation", "completed"]);
@@ -42,7 +44,7 @@ const STATUS_FILTERS: { value: string; label: string }[] = [
   { value: "cancelled", label: STATUS_LABEL.cancelled },
 ];
 
-export function TodayBoard({ rows, today, graceMinutes, bookingWindowDays, aiToday, callsToday }: Props) {
+export function TodayBoard({ rows, today, graceMinutes, bookingWindowDays, aiToday, callsToday, hideKpis = false }: Props) {
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
@@ -148,7 +150,7 @@ export function TodayBoard({ rows, today, graceMinutes, bookingWindowDays, aiTod
   return (
     <div className="grid gap-6">
       {/* KPI tiles — the first four also filter the board */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
+      <div className={cn("grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6", hideKpis && "hidden")}>
         {tiles.map((t) => {
           const active = t.status !== undefined && t.status !== "all" && filters.status === t.status;
           const body = (
@@ -163,7 +165,7 @@ export function TodayBoard({ rows, today, graceMinutes, bookingWindowDays, aiTod
             </>
           );
           const cls = cn(
-            "rounded-xl border bg-card p-4 text-left shadow-xs transition-colors",
+            "rounded-[20px] bg-card p-4 text-left shadow-xs transition-colors",
             active && "border-primary ring-2 ring-primary/15",
           );
           return t.status !== undefined ? (
@@ -216,7 +218,7 @@ export function TodayBoard({ rows, today, graceMinutes, bookingWindowDays, aiTod
             const isCollapsed = collapsed.has(doctorId);
             const seen = g.items.filter((a) => SEEN.has(a.status)).length;
             return (
-              <Card key={doctorId} className="gap-0 overflow-hidden py-0">
+              <Card key={doctorId} className="gap-0 overflow-hidden rounded-[20px] border-0 py-0 shadow-none">
                 <button
                   type="button"
                   onClick={() => toggle(doctorId)}
@@ -330,7 +332,7 @@ function FilterSelect({
 
 function EmptyState({ title, body }: { title: string; body: React.ReactNode }) {
   return (
-    <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed bg-card px-6 py-16 text-center">
+    <div className="flex flex-col items-center justify-center gap-3 rounded-[20px] bg-card px-6 py-16 text-center">
       <CalendarCheck2 className="size-8 text-muted-foreground/60" aria-hidden />
       <p className="font-medium">{title}</p>
       <div className="text-sm text-muted-foreground">{body}</div>

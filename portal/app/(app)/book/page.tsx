@@ -33,7 +33,7 @@ export default async function BookPage({ searchParams }: { searchParams: Promise
   }
 
   return (
-    <div className="mx-auto max-w-7xl">
+    <div className="w-full">
       <PageHeader title="Book an appointment" description="For a patient at the desk or on the phone." />
       <BookForm
         departments={(depts.data ?? []) as Dept[]}

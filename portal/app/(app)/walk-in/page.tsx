@@ -58,7 +58,7 @@ export default async function WalkInPage() {
   const inOpd = doctors.filter((d) => d.state === "now").length;
 
   return (
-    <div className="mx-auto max-w-7xl">
+    <div className="w-full">
       <PageHeader
         title="Walk-in"
         description={`Add a patient who is at the desk now. They join today's queue as Arrived. ${inOpd} ${inOpd === 1 ? "doctor is" : "doctors are"} in OPD right now.`}

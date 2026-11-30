@@ -48,19 +48,19 @@ export default async function PatientsPage({ searchParams }: { searchParams: Pro
   const rows = (data ?? []) as unknown as Row[];
 
   return (
-    <div className="mx-auto max-w-6xl">
+    <div className="w-full">
       <PageHeader title="Patients" description="One record per mobile number. Family members booked on the same number share it." />
       <div className="mb-5"><SearchBox placeholder="Phone number or name, then Enter" /></div>
       {error ? (
         <p role="alert" className="rounded-lg border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm text-destructive">{error.message}</p>
       ) : rows.length === 0 ? (
-        <div className="rounded-xl border border-dashed bg-card px-6 py-16 text-center">
+        <div className="rounded-[20px] bg-card px-6 py-16 text-center">
           <p className="font-medium">{q ? `No patients match “${q}”.` : "No patients yet."}</p>
           {q ? <p className="mt-1 text-sm text-muted-foreground">Names only match the account holder. Try the phone number.</p> : null}
         </div>
       ) : (
         <>
-          <div className="overflow-x-auto rounded-xl border bg-card">
+          <div className="overflow-x-auto rounded-[20px] bg-card">
             <table className="w-full text-sm">
               <caption className="sr-only">Patients</caption>
               <thead className="text-left text-xs text-muted-foreground">

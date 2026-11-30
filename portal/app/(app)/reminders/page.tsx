@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { StatTile } from "@/components/stat-tile";
 import { formatInTimeZone } from "date-fns-tz";
 import { Check, Download, Info, PhoneMissed, Clock, X } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
@@ -44,7 +45,7 @@ export default async function RemindersPage({ searchParams }: { searchParams: Pr
     cn("inline-flex h-10 items-center border-b-2 px-4 text-sm font-medium", active ? "border-primary text-foreground" : "border-transparent text-muted-foreground hover:text-foreground");
 
   return (
-    <div className="mx-auto max-w-6xl">
+    <div className="w-full">
       <PageHeader
         title="Reminders"
         description={`Reminder calls for tomorrow, ${tomorrowLabel}.`}
@@ -55,18 +56,11 @@ export default async function RemindersPage({ searchParams }: { searchParams: Pr
         }
       />
 
-      <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {([
-          ["To call", counts.pending, Clock, ""],
-          ["Coming", counts.confirmed, Check, "text-teal-700"],
-          ["Not coming", counts.declined, X, "text-red-700"],
-          ["No answer", counts.no_answer, PhoneMissed, "text-amber-700"],
-        ] as const).map(([l, v, Icon, tone]) => (
-          <div key={l} className="rounded-xl border bg-card p-4">
-            <p className="flex items-center justify-between text-sm text-muted-foreground">{l}<Icon className="size-4" aria-hidden /></p>
-            <p className={cn("mt-1 text-3xl font-semibold tabular-nums", v ? tone : "")}>{v}</p>
-          </div>
-        ))}
+      <div className="mb-6 grid grid-cols-2 gap-4 xl:grid-cols-4">
+        <StatTile label="To call" value={counts.pending} note="reminders not sent yet" icon={Clock} tone="asha" />
+        <StatTile label="Coming" value={counts.confirmed} note="confirmed on the reminder call" icon={Check} tone={counts.confirmed ? "good" : "default"} />
+        <StatTile label="Not coming" value={counts.declined} note="said they won't come" icon={X} tone={counts.declined ? "alert" : "default"} />
+        <StatTile label="No answer" value={counts.no_answer} note="didn't pick up" icon={PhoneMissed} tone={counts.no_answer ? "warn" : "default"} />
       </div>
 
       <nav className="mb-4 flex border-b" aria-label="Reminder views">
@@ -76,7 +70,7 @@ export default async function RemindersPage({ searchParams }: { searchParams: Pr
 
       {tab === "due" ? (
         <>
-          <div className="mb-4 flex items-start gap-3 rounded-xl border bg-accent/60 p-4 text-sm text-accent-foreground">
+          <div className="mb-4 flex items-start gap-3 rounded-[20px] bg-accent p-4 text-sm text-accent-foreground">
             <Info className="mt-0.5 size-4 shrink-0" />
             <div>
               <p className="font-medium">How to send tomorrow&apos;s reminders</p>
@@ -88,11 +82,11 @@ export default async function RemindersPage({ searchParams }: { searchParams: Pr
             </div>
           </div>
           {dueRows.length === 0 ? (
-            <div className="rounded-xl border border-dashed bg-card px-6 py-14 text-center text-sm text-muted-foreground">
+            <div className="rounded-[20px] bg-card px-6 py-14 text-center text-sm text-muted-foreground">
               Nobody to remind for tomorrow. Everyone booked has already been called, or there are no bookings yet.
             </div>
           ) : (
-            <div className="overflow-x-auto rounded-xl border bg-card">
+            <div className="overflow-x-auto rounded-[20px] bg-card">
               <table className="w-full text-sm">
                 <caption className="sr-only">Patients to call with a reminder</caption>
                 <thead className="text-left text-xs text-muted-foreground">
@@ -120,9 +114,9 @@ export default async function RemindersPage({ searchParams }: { searchParams: Pr
           )}
         </>
       ) : tmr.length === 0 ? (
-        <div className="rounded-xl border border-dashed bg-card px-6 py-14 text-center text-sm text-muted-foreground">No appointments tomorrow yet.</div>
+        <div className="rounded-[20px] bg-card px-6 py-14 text-center text-sm text-muted-foreground">No appointments tomorrow yet.</div>
       ) : (
-        <div className="overflow-x-auto rounded-xl border bg-card">
+        <div className="overflow-x-auto rounded-[20px] bg-card">
           <table className="w-full text-sm">
             <caption className="sr-only">Tomorrow&apos;s appointments and reminder answers</caption>
             <thead className="text-left text-xs text-muted-foreground">

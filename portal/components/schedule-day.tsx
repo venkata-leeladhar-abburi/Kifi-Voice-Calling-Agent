@@ -20,12 +20,12 @@ export type DayCell = {
 export type DayDoctor = { id: string; name: string; room: string | null; booked: number; total: number };
 
 const BOOKED_STYLE: Partial<Record<Status, string>> = {
-  booked: "border-blue-200 bg-blue-50 text-blue-900",
-  confirmed: "border-teal-200 bg-teal-50 text-teal-900",
-  arrived: "border-amber-200 bg-amber-50 text-amber-900",
-  in_consultation: "border-violet-200 bg-violet-50 text-violet-900",
-  completed: "border-green-200 bg-green-50 text-green-900",
-  no_show: "border-red-200 bg-red-50 text-red-900",
+  booked: "border-[#cfe0df] bg-[#e3eeee] text-[#21403f]",
+  confirmed: "border-[#d3e2c2] bg-[#e6efdb] text-[#2e4720]",
+  arrived: "border-[#ecdca0] bg-[#f6ecc8] text-[#523f0c]",
+  in_consultation: "border-[#e2c9e4] bg-[#f0e1f1] text-[#522f57]",
+  completed: "border-[#c6dbb4] bg-[#dcead0] text-[#244815]",
+  no_show: "border-[#f2c8c4] bg-[#fae3e1] text-[#7f2520]",
 };
 const BLOCK_LABEL: Record<string, string> = { leave: "Leave", holiday: "Holiday", inactive: "Inactive", manual: "Blocked" };
 
@@ -36,7 +36,7 @@ export function ScheduleDay({
 
   if (doctors.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed bg-card px-6 py-16 text-center text-sm text-muted-foreground">
+      <div className="rounded-[20px] bg-card px-6 py-16 text-center text-sm text-muted-foreground">
         No OPD slots in this department on this day.
       </div>
     );
@@ -45,7 +45,7 @@ export function ScheduleDay({
   return (
     <div className="grid gap-3">
       <Legend />
-      <div className="overflow-auto rounded-xl border bg-card" style={{ maxHeight: "calc(100dvh - 260px)" }}>
+      <div className="overflow-auto rounded-[20px] bg-card" style={{ maxHeight: "calc(100dvh - 260px)" }}>
         <table className="w-full border-separate border-spacing-0 text-sm">
           <caption className="sr-only">Slots per doctor</caption>
           <thead>
@@ -114,7 +114,7 @@ function Cell({ cell, past, time, doctor }: { cell: DayCell | undefined; past: b
     const manual = cell.blockedReason === "manual";
     const label = BLOCK_LABEL[cell.blockedReason ?? ""] ?? "Blocked";
     const box = (
-      <span className={cn(base, "slot-striped border-slate-200 text-slate-600", manual && "cursor-pointer hover:border-slate-400")}>
+      <span className={cn(base, "slot-striped border-[#e4e4e1] text-[#585a55]", manual && "cursor-pointer hover:border-[#9a9c97]")}>
         <Lock className="size-3 shrink-0" /> {label}
       </span>
     );
@@ -164,11 +164,11 @@ function Legend() {
   return (
     <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
       {item("border-dashed border-primary/50 bg-card", "Free")}
-      {item("border-blue-200 bg-blue-50", "Booked")}
+      {item("border-[#cfe0df] bg-[#e3eeee]", "Booked")}
       {item("border-amber-200 bg-amber-50", "Arrived")}
       {item("border-green-200 bg-green-50", "Completed")}
       {item("border-red-200 bg-red-50", "No-show")}
-      {item("slot-striped border-slate-200", "Blocked / leave / holiday")}
+      {item("slot-striped border-[#e4e4e1]", "Blocked / leave / holiday")}
     </div>
   );
 }

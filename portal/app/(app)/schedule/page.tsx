@@ -57,7 +57,7 @@ export default async function SchedulePage({ searchParams }: { searchParams: Pro
       }),
     }));
     return (
-      <div className="mx-auto max-w-7xl">
+      <div className="w-full">
         <PageHeader title="Doctor schedule" description="How full each doctor is over the week. Click a day to see its slots." />
         {header}
         <ScheduleWeek rows={rows} days={days} today={today} dept={dept} />
@@ -100,7 +100,7 @@ export default async function SchedulePage({ searchParams }: { searchParams: Pro
   const notWorking = doctors.filter((d) => !cells[d.id]).map((d) => d.full_name);
 
   return (
-    <div className="mx-auto max-w-7xl">
+    <div className="w-full">
       <PageHeader title="Doctor schedule" description="Click a free slot to book or block it. Click a booked slot to open the appointment." />
       {header}
       <ScheduleDay date={date} today={today} times={times} doctors={working} cells={cells} notWorking={notWorking} />
